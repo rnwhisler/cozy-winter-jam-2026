@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://duei2brjg832x"]
+
+[ext_resource type="PackedScene" uid="uid://jhcspvefjab8" path="res://Scenes/player.tscn" id="1_ci6au"]
+
+[node name="Map" type="Node2D" unique_id=529146008]
+
+[node name="Player" parent="." unique_id=367812502 instance=ExtResource("1_ci6au")]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=331011483]
+z_index = -1
+offset_left = 300.0
+offset_top = 300.0
+offset_right = 800.0
+offset_bottom = 800.0
+color = Color(0.17507654, 0.76440775, 0.7429564, 1)
