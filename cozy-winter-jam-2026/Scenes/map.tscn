@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://duei2brjg832x"]
 
-[ext_resource type="PackedScene" uid="uid://jhcspvefjab8" path="res://Scenes/player.tscn" id="1_ci6au"]
+[ext_resource type="PackedScene" uid="uid://jhcspvefjab8" path="res://Scenes/Entities/player.tscn" id="1_ci6au"]
 
 [node name="Map" type="Node2D" unique_id=529146008]
 
