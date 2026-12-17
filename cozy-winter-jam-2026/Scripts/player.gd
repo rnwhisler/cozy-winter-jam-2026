@@ -1,4 +1,4 @@
-extends CharacterBody2D
+extends "res://Scenes/Entities/EntityClass.gd"
 
 enum State{
 	IDLE,
