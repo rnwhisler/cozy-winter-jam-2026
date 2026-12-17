@@ -1,2 +1,2 @@
 # cozy-winter-jam-2026
-A three-day game made by Ryan Whisler, Jaxon Miller, and Jonathan Wieman
+A three-day game made by Ryan Whisler, Jaxon Miller, Jonathan Wieman, and Alex Wells
