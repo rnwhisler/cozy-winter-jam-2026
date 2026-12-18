@@ -2,6 +2,7 @@ class_name Entity
 extends CharacterBody2D
 
 signal death()
+signal healthChanged(oldHealth : float, newHealth : float)
 signal damageTaken(damage : float)
 
 enum State{
@@ -40,8 +41,10 @@ func _process(_delta: float) -> void:
 	_attack_process(_delta)
 	
 func _setHealth(amount : float) -> void:
-	var newHealth : float = clampf(amount, 0, MAXHEALTH)
-	health = newHealth
+	var oldHealth : float = health;
+	var newHealth : float = clampf(amount, 0, MAXHEALTH);
+	healthChanged.emit(oldHealth, newHealth);
+	health = newHealth;
 
 
 func _physics_process(_delta: float) -> void:

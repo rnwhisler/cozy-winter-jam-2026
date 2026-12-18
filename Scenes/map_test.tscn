@@ -1,15 +1,15 @@
 [gd_scene format=4 uid="uid://duei2brjg832x"]
 
-[ext_resource type="PackedScene" uid="uid://csbkxt54j6hbx" path="res://Scenes/Entities/player.tscn" id="1_26yhd"]
-[ext_resource type="PackedScene" uid="uid://ct1ewuwacm2gn" path="res://Scenes/Entities/Enemies/enemy_type_1.tscn" id="2_p3ir5"]
-[ext_resource type="PackedScene" uid="uid://dbjw6uhdjexxl" path="res://Scenes/Mechanics/Player/RespawnManager.tscn" id="3_p3ir5"]
-[ext_resource type="PackedScene" uid="uid://b6a35ku4ntny1" path="res://Scenes/Mechanics/Player/RespawnPoint.tscn" id="4_myvm1"]
-[ext_resource type="PackedScene" uid="uid://doedgr724gyrm" path="res://Scenes/Entities/Enemies/enemy_type_2.tscn" id="5_q0mm3"]
-[ext_resource type="PackedScene" uid="uid://bo6qtnl7ckau8" path="res://Scenes/FireLight.tscn" id="6_np2xp"]
-[ext_resource type="Texture2D" uid="uid://cbfm5scrxtojp" path="res://Assets/Buildings/Walls/placeholder/paw.png" id="7_w7jjh"]
+[ext_resource type="PackedScene" uid="uid://csbkxt54j6hbx" path="res://Scenes/Entities/player.tscn" id="1_oamt2"]
+[ext_resource type="PackedScene" uid="uid://dbjw6uhdjexxl" path="res://Scenes/Mechanics/Player/RespawnManager.tscn" id="2_2b8qb"]
+[ext_resource type="PackedScene" uid="uid://b6a35ku4ntny1" path="res://Scenes/Mechanics/Player/RespawnPoint.tscn" id="3_p3g52"]
+[ext_resource type="PackedScene" uid="uid://ct1ewuwacm2gn" path="res://Scenes/Entities/Enemies/enemy_type_1.tscn" id="4_aqq1k"]
+[ext_resource type="PackedScene" uid="uid://doedgr724gyrm" path="res://Scenes/Entities/Enemies/enemy_type_2.tscn" id="5_sd7ih"]
+[ext_resource type="PackedScene" uid="uid://bo6qtnl7ckau8" path="res://Scenes/FireLight.tscn" id="6_cwawp"]
+[ext_resource type="Texture2D" uid="uid://cbfm5scrxtojp" path="res://Assets/Buildings/Walls/placeholder/paw.png" id="7_30bsq"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_np2xp"]
-texture = ExtResource("7_w7jjh")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c3hkc"]
+texture = ExtResource("7_30bsq")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 1:0/0 = 0
@@ -250,7 +250,7 @@ physics_layer_0/collision_mask = 0
 terrain_set_0/mode = 0
 terrain_set_0/terrain_0/name = "Walls"
 terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
-sources/0 = SubResource("TileSetAtlasSource_np2xp")
+sources/0 = SubResource("TileSetAtlasSource_c3hkc")
 
 [node name="Map" type="Node2D" unique_id=1274981148]
 
@@ -262,29 +262,30 @@ offset_right = 1340.0
 offset_bottom = 1183.0
 color = Color(0.46484375, 0.46484375, 0.46484375, 1)
 
-[node name="Player" parent="." unique_id=524698352 instance=ExtResource("1_26yhd")]
+[node name="Player" parent="." unique_id=524698352 instance=ExtResource("1_oamt2")]
 position = Vector2(-29, 73)
+MAXHEALTH = 10.0
 
-[node name="RespawnManager" parent="Player" unique_id=1907955319 instance=ExtResource("3_p3ir5")]
+[node name="RespawnManager" parent="Player" unique_id=1907955319 instance=ExtResource("2_2b8qb")]
 
-[node name="RespawnStart" parent="Player/RespawnManager" unique_id=219495498 instance=ExtResource("4_myvm1")]
+[node name="RespawnStart" parent="Player/RespawnManager" unique_id=219495498 instance=ExtResource("3_p3g52")]
 unique_name_in_owner = true
 position = Vector2(141, 132)
 respawnID = "Start"
 
-[node name="EnemyType1" parent="." unique_id=1145639456 instance=ExtResource("2_p3ir5")]
+[node name="EnemyType1" parent="." unique_id=1145639456 instance=ExtResource("4_aqq1k")]
 position = Vector2(490, 626)
 
-[node name="EnemyType2" parent="." unique_id=1997045844 instance=ExtResource("2_p3ir5")]
+[node name="EnemyType2" parent="." unique_id=1997045844 instance=ExtResource("4_aqq1k")]
 position = Vector2(536, 366)
 
-[node name="EnemyType3" parent="." unique_id=669329597 instance=ExtResource("2_p3ir5")]
+[node name="EnemyType3" parent="." unique_id=669329597 instance=ExtResource("4_aqq1k")]
 position = Vector2(1119, 776)
 
-[node name="Enemy_Type_2" parent="." unique_id=1272569896 instance=ExtResource("5_q0mm3")]
+[node name="Enemy_Type_2" parent="." unique_id=1272569896 instance=ExtResource("5_sd7ih")]
 position = Vector2(2224, 1310)
 
-[node name="FireLight" parent="." unique_id=478141299 instance=ExtResource("6_np2xp")]
+[node name="FireLight" parent="." unique_id=478141299 instance=ExtResource("6_cwawp")]
 position = Vector2(709, 36)
 color = Color(1, 0.61422426, 0.3047204, 1)
 
