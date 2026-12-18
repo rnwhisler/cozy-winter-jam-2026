@@ -1,34 +1,23 @@
 [gd_scene format=3 uid="uid://cps2u2pawbxiw"]
 
-[sub_resource type="GDScript" id="GDScript_wcebg"]
-script/source = "#include <godot_cpp/core/gdvirtual.gen.inc>
-extends CharacterBody2D
+[ext_resource type="Script" uid="uid://ll6qpu1ug8fo" path="res://Scripts/Entity/entity.gd" id="1_5jyb3"]
+[ext_resource type="PackedScene" uid="uid://b2cbekh5xwe61" path="res://Scenes/Support/hitbox.tscn" id="1_g63h8"]
+[ext_resource type="PackedScene" uid="uid://1p56bi3008i3" path="res://Scenes/Support/hurtbox.tscn" id="2_5jyb3"]
 
-
-const SPEED = 300.0
-const JUMP_VELOCITY = -400.0
-
-
-
-func _physics_process(delta: float) -> void:
-	# Add the gravity.
-	if not is_on_floor():
-		velocity += get_gravity() * delta
-
-	# Handle jump.
-	if Input.is_action_just_pressed(\"ui_accept\") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis(\"ui_left\", \"ui_right\")
-	if direction:
-		velocity.x = direction * SPEED
-	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-
-	move_and_slide()
-"
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_buhsh"]
 
 [node name="Entity" type="CharacterBody2D" unique_id=524698352]
-script = SubResource("GDScript_wcebg")
+script = ExtResource("1_5jyb3")
+metadata/_edit_horizontal_guides_ = [914.0]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=196216296]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=959470688]
+unique_name_in_owner = true
+shape = SubResource("CapsuleShape2D_buhsh")
+
+[node name="Hitbox" parent="." unique_id=1487764330 instance=ExtResource("1_g63h8")]
+
+[node name="Hurtbox" parent="." unique_id=1984458090 instance=ExtResource("2_5jyb3")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=137582809]

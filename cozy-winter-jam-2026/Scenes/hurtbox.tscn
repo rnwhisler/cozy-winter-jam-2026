@@ -1,7 +1,0 @@
-[gd_scene format=3 uid="uid://1p56bi3008i3"]
-
-[ext_resource type="Script" uid="uid://bt3bekqsdopp7" path="res://hurtbox.gd" id="1_rnnan"]
-
-[node name="Hurtbox" type="Area2D" unique_id=1984458090]
-monitoring = false
-script = ExtResource("1_rnnan")
