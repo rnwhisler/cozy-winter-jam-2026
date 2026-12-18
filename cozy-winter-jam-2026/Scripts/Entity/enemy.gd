@@ -28,6 +28,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	#super()
+	_attack_process(_delta)
 	var hurtboxes: Array = %DetectionArea.get_overlapping_areas()
 	
 	if hurtboxes.size() > 0:
@@ -48,7 +49,7 @@ func handle_attack() -> bool:
 	
 func _attack_process(_delta: float) -> void:
 	super._attack_process(_delta)
-	handle_attack()
+	await handle_attack()
 
 func _physics_process(_delta: float) -> void:
 	super(_delta)

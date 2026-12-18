@@ -1,6 +1,5 @@
 extends Enemy
 
-var attack_speed: float = 2.0
 var cooldown: float
 
 @onready var projectile: EnemyProjectile = $EnemyProjectile

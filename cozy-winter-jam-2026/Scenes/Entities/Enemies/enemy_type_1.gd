@@ -1,29 +1,27 @@
 extends Enemy
 
-var attack_speed: float = 2.0
 var cooldown: float
 
-@onready var projectile: EnemyProjectile = $EnemyProjectile
+func init_enemy_stats() -> void:
+	damage = 1.0
+	health = 5.0
+	move_speed = 100.0
+	attack_speed = 1.0;
 
-func _ready() -> void:
-	cooldown = attack_speed
-	super()
 
-
-func _physics_process(_delta: float) -> void:
-	super(_delta)
-	if state == State.ATTACK:
-		#rotation = get_angle_to(target.position)
+func handle_attack() -> bool:
+	if(target == null):
+		return false;
 		
-		if cooldown == attack_speed:
-			attack()
-		
-		cooldown -= _delta
-		if cooldown <= 0.0:
-			cooldown = attack_speed
-
-
-func attack() -> void:
-	var new_projectile: EnemyProjectile = projectile.duplicate()
-	add_child(new_projectile)
-	new_projectile.fire(target, self)
+	var current_target = target
+	
+	if(self.global_position.distance_to(current_target.global_position) < 10000):
+		await super.handle_attack()
+		var playerHit : bool = false;
+		var player_pos = current_target.global_position;
+		var enemy_pos = global_position
+		var hitboxAngle : float = atan2((player_pos.y - enemy_pos.y), (player_pos.x - enemy_pos.x));
+		playerHit = await $Hitbox.attack(hitboxAngle);
+		print(playerHit);
+		return playerHit;
+	return false;
