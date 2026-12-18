@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cbfm5scrxtojp"
-path="res://.godot/imported/paw.png-60d869ae21870c79c42d5b254a9fbf36.ctex"
+path="res://.godot/imported/paw.png-f65b75d1708d7586e125c045c11c011c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Buildings/Walls/paw.png"
-dest_files=["res://.godot/imported/paw.png-60d869ae21870c79c42d5b254a9fbf36.ctex"]
+source_file="res://Assets/Buildings/Walls/placeholder/paw.png"
+dest_files=["res://.godot/imported/paw.png-f65b75d1708d7586e125c045c11c011c.ctex"]
 
 [params]
 

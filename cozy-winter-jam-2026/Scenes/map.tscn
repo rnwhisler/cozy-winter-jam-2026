@@ -7,13 +7,14 @@
 [node name="Map" type="Node2D" unique_id=529146008]
 
 [node name="Player" parent="." unique_id=367812502 instance=ExtResource("1_ci6au")]
+position = Vector2(51, 37)
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=331011483]
 z_index = -1
-offset_left = 300.0
-offset_top = 300.0
-offset_right = 800.0
-offset_bottom = 800.0
+offset_left = 162.0
+offset_top = -179.0
+offset_right = 1328.0
+offset_bottom = 931.0
 color = Color(0.5410156, 0.5410156, 0.5410156, 1)
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1666180578]
