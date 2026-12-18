@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dvgi6pud1wlbb"]
 
-[ext_resource type="PackedScene" uid="uid://cps2u2pawbxiw" path="res://Scenes/Entities/entity.tscn" id="1_r2gkr"]
+[ext_resource type="PackedScene" uid="uid://cps2u2pawbxiw" path="res://Scenes/Entities/Entity.tscn" id="1_r2gkr"]
 [ext_resource type="Script" uid="uid://cq5vuom5wl3h2" path="res://Scripts/Entity/enemy.gd" id="2_o6kgl"]
 [ext_resource type="Texture2D" uid="uid://bna7j5kfnsh4k" path="res://icon.svg" id="3_ge2ll"]
 
@@ -10,6 +10,9 @@ height = 89.4
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_q0mm3"]
 radius = 94.74
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2bsug"]
+radius = 200.0
 
 [node name="Enemy" unique_id=524698352 instance=ExtResource("1_r2gkr")]
 script = ExtResource("2_o6kgl")
@@ -23,7 +26,18 @@ shape = SubResource("CapsuleShape2D_ge2ll")
 
 [node name="Hurtbox" parent="." index="2" unique_id=1984458090]
 collision_layer = 4
+collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" index="0" unique_id=212022940]
 shape = SubResource("CircleShape2D_q0mm3")
 debug_color = Color(0.94857293, 0.2101796, 0.23754728, 0.41960785)
+
+[node name="DetectionArea" type="Area2D" parent="." index="4" unique_id=1594469883]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" index="0" unique_id=54859386]
+shape = SubResource("CircleShape2D_2bsug")
+debug_color = Color(0, 0.6, 0.69803923, 0.0627451)

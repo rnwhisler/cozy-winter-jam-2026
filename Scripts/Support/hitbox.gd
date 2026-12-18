@@ -5,8 +5,20 @@ extends Area2D
 
 
 func _ready() -> void:
-	area_entered.connect(areaEntered)
+	pass
+	#area_entered.connect(areaEntered)
 
+func attack(radians : float) -> bool:
+	rotation = radians
+	#show();
+	var enemiesHit : Array = get_overlapping_areas();
+	var enemyHit : bool = enemiesHit.size() != 0;
+	for a in enemiesHit:
+		if a is Hurtbox:
+			await a.takeDamage(damage); 
+	#hide();
+
+	return enemyHit
 
 func _process(_delta: float) -> void:
 	pass

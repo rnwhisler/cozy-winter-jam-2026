@@ -6,6 +6,8 @@
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_buhsh"]
 
 [node name="Entity" type="CharacterBody2D" unique_id=524698352]
+motion_mode = 1
+safe_margin = 0.4
 script = ExtResource("1_5jyb3")
 metadata/_edit_horizontal_guides_ = [914.0]
 

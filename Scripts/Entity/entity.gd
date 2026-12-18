@@ -26,11 +26,14 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	pass
+	_attack_process(_delta)
 
 
 func _physics_process(_delta: float) -> void:
 	move_and_slide()
+	
+func _attack_process(delta : float) -> void:
+	pass
 
 
 func take_damage(amount: float) -> void:

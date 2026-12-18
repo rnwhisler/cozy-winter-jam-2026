@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://b6e8nqx7cvox6"]
+[gd_scene format=3 uid="uid://cq73de5qopq11"]
 
-[ext_resource type="Script" path="res://Scenes/Mechanics/Player/respawn_manager.gd" id="1_k2f0e"]
+[ext_resource type="Script" uid="uid://codo2qexm5ccj" path="res://Scenes/Mechanics/Player/respawn_manager.gd" id="1_k2f0e"]
 
 [node name="RespawnManager" type="Node" unique_id=1907955319]
 script = ExtResource("1_k2f0e")
