@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://b2cbekh5xwe61" path="res://Scenes/Support/hitbox.tscn" id="4_svftf"]
 [ext_resource type="Texture2D" uid="uid://dow6814nd5pbt" path="res://Assets/Entities/Player/Mose Idle Side.png" id="5_y18yp"]
 [ext_resource type="PackedScene" uid="uid://bo6qtnl7ckau8" path="res://Scenes/FireLight.tscn" id="6_yqx0t"]
+[ext_resource type="Texture2D" uid="uid://b5jdjqfk0rmjd" path="res://Assets/Entities/Player/Mouse Walk Back-Sheet.png" id="7_14y0q"]
 [ext_resource type="Texture2D" uid="uid://cd1yqcsjpj3c0" path="res://Assets/Entities/Player/Mouse Walk Front-Sheet.png" id="7_85s6f"]
 [ext_resource type="Script" uid="uid://cyu2h13e7vm8q" path="res://Scenes/Entities/rich_text_label.gd" id="7_ofjh0"]
 [ext_resource type="Texture2D" uid="uid://bosmqq8bryuoa" path="res://Assets/Entities/Player/Mouse Walk Side-Sheet.png" id="8_85s6f"]
@@ -73,6 +74,42 @@ region = Rect2(96, 0, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_85s6f"]
 atlas = ExtResource("4_a1rq5")
 region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qminb"]
+atlas = ExtResource("7_14y0q")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_770oy"]
+atlas = ExtResource("7_14y0q")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pai8e"]
+atlas = ExtResource("7_14y0q")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d6fof"]
+atlas = ExtResource("7_14y0q")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hi0an"]
+atlas = ExtResource("7_14y0q")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cx7vx"]
+atlas = ExtResource("7_14y0q")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yu82y"]
+atlas = ExtResource("7_14y0q")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2mdcc"]
+atlas = ExtResource("7_14y0q")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ol88v"]
+atlas = ExtResource("7_14y0q")
+region = Rect2(256, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_at1v1"]
 atlas = ExtResource("7_85s6f")
@@ -192,6 +229,38 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_qminb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_770oy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pai8e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d6fof")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hi0an")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cx7vx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yu82y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2mdcc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ol88v")
+}],
+"loop": 1,
+"name": &"walk_back",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_at1v1")
 }, {
 "duration": 1.0,
@@ -268,7 +337,7 @@ debug_color = Color(0.9950015, 0, 0.22043523, 0.41960785)
 position = Vector2(-1.9999999, 6.9999995)
 scale = Vector2(5.07, 5.07)
 sprite_frames = SubResource("SpriteFrames_oe8vs")
-animation = &"walk_side"
+animation = &"walk_back"
 
 [node name="Camera2D" type="Camera2D" parent="." index="4" unique_id=1679003500]
 

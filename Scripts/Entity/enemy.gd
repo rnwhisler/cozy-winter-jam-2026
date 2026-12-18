@@ -12,7 +12,7 @@ func _init() -> void:
 func init_enemy_stats() -> void:
 	damage = 1.0
 	health = 5.0
-	move_speed = 100.0
+	move_speed = 0.0
 	attack_speed = 2.0;
 	
 func despawn() -> void:

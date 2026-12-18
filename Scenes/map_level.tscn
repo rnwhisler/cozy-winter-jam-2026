@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://b6a35ku4ntny1" path="res://Scenes/Mechanics/Player/RespawnPoint.tscn" id="3_vct1k"]
 [ext_resource type="Texture2D" uid="uid://cbfm5scrxtojp" path="res://Assets/Buildings/Walls/placeholder/paw.png" id="4_vct1k"]
 [ext_resource type="PackedScene" uid="uid://bo6qtnl7ckau8" path="res://Scenes/FireLight.tscn" id="5_ymg2k"]
+[ext_resource type="PackedScene" uid="uid://dvgi6pud1wlbb" path="res://Scenes/Entities/enemy.tscn" id="6_ymg2k"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_n3hw2"]
 texture = ExtResource("4_vct1k")
@@ -273,3 +274,6 @@ color = Color(1, 0.5619081, 0.34887367, 1)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=492561719]
 color = Color(0.099609375, 0.099609375, 0.099609375, 1)
+
+[node name="Enemy" parent="." unique_id=2009166688 instance=ExtResource("6_ymg2k")]
+position = Vector2(-759, 114)

@@ -32,6 +32,9 @@ func _init() -> void:
 	_setHealth(MAXHEALTH);
 	pass
 
+func setState(s: State):
+	if(state != State.ATTACK):
+		state = s;
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

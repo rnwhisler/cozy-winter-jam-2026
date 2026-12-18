@@ -34,7 +34,7 @@ func handle_attack() -> bool:
 	if(state == State.ATTACK):
 		return false;
 	if(Input.is_action_just_pressed("Attack")):
-		state = State.ATTACK
+		setState(State.ATTACK)
 		$AnimatedSprite2D.play("swing_front");
 		var enemyHit : bool = false;
 		var mouse_pos = get_global_mouse_position();
@@ -60,6 +60,8 @@ func _physics_process(_delta: float) -> void:
 	super(_delta)
 
 func updateAnimation() -> void:
+	if(state == State.ATTACK):
+		return
 	# IDLE
 	if(state == State.IDLE and facing_direction == Vector2(0, 1)):
 		if ($AnimatedSprite2D.animation != "idle_front"):
@@ -78,8 +80,8 @@ func updateAnimation() -> void:
 	
 	#WALK
 	if(state == State.RUN and facing_direction == Vector2(0, 1)):
-		if ($AnimatedSprite2D.animation != "walk_front"):
-			$AnimatedSprite2D.play("walk_front")
+		if ($AnimatedSprite2D.animation != "walk_back"):
+			$AnimatedSprite2D.play("walk_back")
 	if(state == State.RUN and facing_direction == Vector2(0, -1)):
 		if ($AnimatedSprite2D.animation != "walk_front"):
 			$AnimatedSprite2D.play("walk_front")
@@ -96,7 +98,7 @@ func handle_movement() -> void:
 	move_direction.x = int(Input.is_action_pressed("right")) - int(Input.is_action_pressed("left"))
 	move_direction.y = int(Input.is_action_pressed("down")) - int(Input.is_action_pressed("up"))
 	if(move_direction.x == 0 and move_direction.y == 0):
-		state = State.IDLE;
+		setState(State.IDLE);
 	else:
 		if(abs(move_direction.x) > abs(move_direction.y) and move_direction.x > 0):
 			facing_direction = Vector2(1, 0);
@@ -107,5 +109,5 @@ func handle_movement() -> void:
 		if(abs(move_direction.x) < abs(move_direction.y) and move_direction.y < 0):
 			facing_direction = Vector2(0, 1);
 			
-		state = State.RUN;
+		setState(State.RUN);
 	set_velocity(move_direction.normalized() * move_speed);
