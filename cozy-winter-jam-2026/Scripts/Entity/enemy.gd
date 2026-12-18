@@ -4,6 +4,7 @@ var target: Player
 
 var attack_speed : float;
 
+var time_passed_since_attack : float = 0;
 func _init() -> void:
 	init_enemy_stats()
 
@@ -28,7 +29,10 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	#super()
-	_attack_process(_delta)
+	if(time_passed_since_attack >= attack_speed):
+		_attack_process(_delta);
+		time_passed_since_attack = 0;
+	time_passed_since_attack += _delta;
 	var hurtboxes: Array = %DetectionArea.get_overlapping_areas()
 	
 	if hurtboxes.size() > 0:
@@ -41,7 +45,7 @@ func _process(_delta: float) -> void:
 		target = null
 		
 func prepareAttack() -> void:
-	await get_tree().create_timer(1).timeout;
+	pass
 
 func handle_attack() -> bool:
 	await prepareAttack();
