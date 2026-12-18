@@ -1,55 +1,17 @@
 [gd_scene format=3 uid="uid://duei2brjg832x"]
 
-[ext_resource type="PackedScene" uid="uid://csbkxt54j6hbx" path="res://Scenes/Entities/player.tscn" id="1_ci6au"]
-[ext_resource type="Texture2D" uid="uid://c1hobh7alpnnn" path="res://Assets/Lighting/fireTexture.png" id="2_p3ir5"]
-<<<<<<< Updated upstream
-<<<<<<< HEAD
-[ext_resource type="Script" uid="uid://br46p1pkj4ar5" path="res://Scenes/point_light_2d.gd" id="3_myvm1"]
-=======
-[ext_resource type="Script" uid="uid://br46p1pkj4ar5" path="res://Scripts/point_light_2d.gd" id="3_p3ir5"]
-[ext_resource type="PackedScene" uid="uid://ct1ewuwacm2gn" path="res://Scenes/Entities/Enemies/enemy_type_1.tscn" id="4_myvm1"]
->>>>>>> 7129c3a8d2a58275031f04dd326c01a2f1ddb5c3
-=======
-[ext_resource type="Script" uid="uid://br46p1pkj4ar5" path="res://Scripts/point_light_2d.gd" id="3_myvm1"]
-[ext_resource type="PackedScene" uid="uid://fudfmpv8fg7j" path="res://Scenes/Mechanics/Player/RespawnPoint.tscn" id="4_myvm1"]
->>>>>>> Stashed changes
+[ext_resource type="PackedScene" uid="uid://csbkxt54j6hbx" path="res://Scenes/Entities/player.tscn" id="1_26yhd"]
+[ext_resource type="PackedScene" uid="uid://ct1ewuwacm2gn" path="res://Scenes/Entities/Enemies/enemy_type_1.tscn" id="2_p3ir5"]
 
-[node name="Map" type="Node2D" unique_id=529146008]
+[node name="Map" type="Node2D" unique_id=1274981148]
 
-[node name="Player" parent="." unique_id=367812502 instance=ExtResource("1_ci6au")]
-position = Vector2(51, 37)
+[node name="Player" parent="." unique_id=524698352 instance=ExtResource("1_26yhd")]
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=331011483]
-z_index = -1
-offset_left = 162.0
-offset_top = -179.0
-offset_right = 1328.0
-offset_bottom = 931.0
-color = Color(0.5410156, 0.5410156, 0.5410156, 1)
+[node name="EnemyType1" parent="." unique_id=1145639456 instance=ExtResource("2_p3ir5")]
+position = Vector2(490, 626)
 
-[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1666180578]
-position = Vector2(585, 519.00006)
-scale = Vector2(0.75879174, 0.7353507)
-color = Color(1, 0.7722248, 0.23667037, 1)
-energy = 3.0
-shadow_enabled = true
-texture = ExtResource("2_p3ir5")
-<<<<<<< HEAD
-script = ExtResource("3_myvm1")
-<<<<<<< Updated upstream
-=======
-script = ExtResource("3_p3ir5")
+[node name="EnemyType2" parent="." unique_id=1997045844 instance=ExtResource("2_p3ir5")]
+position = Vector2(536, 366)
 
-[node name="EnemyType1" parent="." unique_id=1408060914 instance=ExtResource("4_myvm1")]
-position = Vector2(1503, 614)
-
-[node name="EnemyType2" parent="." unique_id=1175146984 instance=ExtResource("4_myvm1")]
-position = Vector2(424, 822)
->>>>>>> 7129c3a8d2a58275031f04dd326c01a2f1ddb5c3
-=======
-
-[node name="RespawnStart" parent="." unique_id=1690910351 instance=ExtResource("4_myvm1")]
-unique_name_in_owner = true
-position = Vector2(590, 514)
-respawnID = "Start"
->>>>>>> Stashed changes
+[node name="EnemyType3" parent="." unique_id=669329597 instance=ExtResource("2_p3ir5")]
+position = Vector2(1119, 776)

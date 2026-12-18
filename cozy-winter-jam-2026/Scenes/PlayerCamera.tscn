@@ -1,7 +1,0 @@
-<<<<<<< Updated upstream
-[gd_scene format=3 uid="uid://cuy64g4u8e6wa"]
-=======
-[gd_scene format=3 uid="uid://drpta4but421c"]
->>>>>>> Stashed changes
-
-[node name="PlayerCamera" type="Camera2D" unique_id=199322350]
