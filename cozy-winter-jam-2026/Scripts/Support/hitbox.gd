@@ -8,14 +8,15 @@ func _ready() -> void:
 	pass
 	#area_entered.connect(areaEntered)
 
-func attack() -> bool:
-	show();
+func attack(radians : float) -> bool:
+	rotation = radians
+	#show();
 	var enemiesHit : Array = get_overlapping_areas();
 	var enemyHit : bool = enemiesHit.size() != 0;
 	for a in enemiesHit:
 		if a is Hurtbox:
-			a.takeDamage(damage); 
-	hide();
+			await a.takeDamage(damage); 
+	#hide();
 
 	return enemyHit
 

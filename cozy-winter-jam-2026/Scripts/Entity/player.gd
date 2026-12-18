@@ -34,7 +34,10 @@ func handle_death() -> void:
 func handle_attack() -> bool:
 	if(Input.is_action_just_pressed("Attack")):
 		var enemyHit : bool = false;
-		enemyHit = await $Hitbox.attack();
+		var mouse_pos = get_global_mouse_position();
+		var player_pos = global_position
+		var mouseAngle : float = atan2((mouse_pos.y - player_pos.y), (mouse_pos.x - player_pos.x));
+		enemyHit = await $Hitbox.attack(mouseAngle);
 		print(enemyHit);
 		return enemyHit;
 	return false;
