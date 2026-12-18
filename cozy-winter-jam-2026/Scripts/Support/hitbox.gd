@@ -11,7 +11,6 @@ func _ready() -> void:
 func attack() -> bool:
 	show();
 	var enemiesHit : Array = get_overlapping_areas();
-	print(enemiesHit.size());
 	var enemyHit : bool = enemiesHit.size() != 0;
 	for a in enemiesHit:
 		if a is Hurtbox:

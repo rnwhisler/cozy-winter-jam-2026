@@ -22,6 +22,8 @@ func _process(_delta: float) -> void:
 	if active:
 		position += direction * bullet_speed * _delta
 		rotation += rot_speed * _delta
+		if $Hitbox.attack():
+			queue_free()
 		
 		lifespan -= _delta
 		if lifespan <= 0:
