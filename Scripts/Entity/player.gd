@@ -3,6 +3,7 @@ extends Entity
 
 func _init() -> void:
 	init_player_stats()
+	
 
 func _process(_delta: float) -> void:
 	super._process(_delta)
@@ -18,6 +19,7 @@ func init_player_stats() -> void:
 
 func _ready() -> void:
 	super()
+	init_ui()
 
 	
 func respawn() -> void:
