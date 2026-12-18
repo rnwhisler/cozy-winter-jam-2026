@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cps2u2pawbxiw"]
+
+[ext_resource type="Script" uid="uid://ll6qpu1ug8fo" path="res://Scripts/Entity/entity.gd" id="1_5jyb3"]
+[ext_resource type="PackedScene" uid="uid://1p56bi3008i3" path="res://Scenes/Support/hurtbox.tscn" id="2_5jyb3"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_buhsh"]
+
+[node name="Entity" type="CharacterBody2D" unique_id=524698352]
+script = ExtResource("1_5jyb3")
+metadata/_edit_horizontal_guides_ = [914.0]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=196216296]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=959470688]
+unique_name_in_owner = true
+shape = SubResource("CapsuleShape2D_buhsh")
+
+[node name="Hurtbox" parent="." unique_id=1984458090 instance=ExtResource("2_5jyb3")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=137582809]

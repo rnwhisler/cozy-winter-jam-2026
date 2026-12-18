@@ -1,3 +1,4 @@
+class_name RespawnPoint
 extends Node2D
 
 var hasEntered : bool = false;
@@ -19,6 +20,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+	
 	
 func onEnter():
 	print("entered area")

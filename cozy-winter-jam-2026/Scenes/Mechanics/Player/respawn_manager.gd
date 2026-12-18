@@ -1,18 +1,22 @@
 extends Node
-var respawnPoints : Array = get_tree().get_nodes_in_group("PlayerRespawn");
-var currentRespawn : Vector2 = $RespawnStart.position;
-var progress : int = 0;
+var respawnPoints : Array
+var currentRespawn : Vector2
+var progress : int = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	$RespawnPoint.onEntered.connect(respawnPointEntered);
+	#$RespawnPoint.onEntered.connect(respawnPointEntered);
 
-	pass # Replace with function body.
+	respawnPoints = get_tree().get_nodes_in_group("PlayerRespawn")
+	if respawnPoints.size() >= 1:
+		var currentRespawnPoint = respawnPoints[0]
+		currentRespawnPoint.onEntered.connect(respawnPointEntered)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+	
 	
 func respawnPointEntered(respawnPoint):
 	if(respawnPoint.order == -1):

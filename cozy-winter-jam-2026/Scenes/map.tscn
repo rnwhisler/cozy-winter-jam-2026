@@ -22,4 +22,5 @@ position = Vector2(1119, 776)
 
 [node name="RespawnStart" parent="." unique_id=219495498 instance=ExtResource("4_myvm1")]
 unique_name_in_owner = true
+position = Vector2(487, 80)
 respawnID = "Start"

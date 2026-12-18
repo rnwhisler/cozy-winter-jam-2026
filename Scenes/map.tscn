@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://duei2brjg832x"]
+
+[ext_resource type="PackedScene" uid="uid://csbkxt54j6hbx" path="res://Scenes/Entities/player.tscn" id="1_26yhd"]
+[ext_resource type="PackedScene" uid="uid://ct1ewuwacm2gn" path="res://Scenes/Entities/Enemies/enemy_type_1.tscn" id="2_p3ir5"]
+
+[node name="Map" type="Node2D" unique_id=1274981148]
+
+[node name="Player" parent="." unique_id=524698352 instance=ExtResource("1_26yhd")]
+
+[node name="EnemyType1" parent="." unique_id=1145639456 instance=ExtResource("2_p3ir5")]
+position = Vector2(490, 626)
+
+[node name="EnemyType2" parent="." unique_id=1997045844 instance=ExtResource("2_p3ir5")]
+position = Vector2(536, 366)
+
+[node name="EnemyType3" parent="." unique_id=669329597 instance=ExtResource("2_p3ir5")]
+position = Vector2(1119, 776)
