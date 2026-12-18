@@ -12,6 +12,7 @@ func init_player_stats() -> void:
 	move_speed = 300.0
 	damage = 1.0
 	_setHealth(MAXHEALTH);
+	state = State.IDLE
 	
 
 
@@ -34,12 +35,26 @@ func handle_attack() -> bool:
 	if(state == State.ATTACK):
 		return false;
 	if(Input.is_action_just_pressed("Attack")):
-		setState(State.ATTACK)
-		$AnimatedSprite2D.play("swing_front");
+		setState(State.ATTACK);
+		
+		
+				
 		var enemyHit : bool = false;
 		var mouse_pos = get_global_mouse_position();
 		var player_pos = global_position
 		var mouseAngle : float = atan2((mouse_pos.y - player_pos.y), (mouse_pos.x - player_pos.x));
+		
+		if(state == State.ATTACK and mouseAngle > PI/4 and mouseAngle <= 3*PI/4):
+			$AnimatedSprite2D.play("swing_front");
+		if(state == State.ATTACK and mouseAngle > -3*PI/4 and mouseAngle <= -PI/4):
+			$AnimatedSprite2D.play("swing_front");
+		if(state == State.ATTACK and mouseAngle > -PI/4 and mouseAngle <= PI/4):
+			$AnimatedSprite2D.flip_h = false;
+			$AnimatedSprite2D.play("swing_side");
+		if(state == State.ATTACK and (mouseAngle > 3*PI/4 or mouseAngle <= -3*PI/4)):
+			$AnimatedSprite2D.flip_h = true;
+			$AnimatedSprite2D.play("swing_side");
+		
 		enemyHit = await $Hitbox.attack(mouseAngle);
 		print(enemyHit);
 		
