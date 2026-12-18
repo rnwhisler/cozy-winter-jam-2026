@@ -1,7 +1,0 @@
-[gd_scene format=3 uid="uid://b2cbekh5xwe61"]
-
-[ext_resource type="Script" uid="uid://3b304u0fi0e" path="res://Scenes/hitbox.gd" id="1_i7vqw"]
-
-[node name="Hitbox" type="Area2D" unique_id=1487764330]
-monitorable = false
-script = ExtResource("1_i7vqw")

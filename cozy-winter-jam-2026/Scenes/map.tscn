@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://duei2brjg832x"]
 
-[ext_resource type="PackedScene" uid="uid://jhcspvefjab8" path="res://Scenes/Entities/player.tscn" id="1_ci6au"]
+[ext_resource type="PackedScene" uid="uid://csbkxt54j6hbx" path="res://Scenes/Entities/player.tscn" id="1_ci6au"]
 [ext_resource type="Texture2D" uid="uid://c1hobh7alpnnn" path="res://Assets/Lighting/fireTexture.png" id="2_p3ir5"]
-[ext_resource type="Script" uid="uid://br46p1pkj4ar5" path="res://Scenes/point_light_2d.gd" id="3_myvm1"]
+[ext_resource type="Script" uid="uid://br46p1pkj4ar5" path="res://Scripts/point_light_2d.gd" id="3_p3ir5"]
 
 [node name="Map" type="Node2D" unique_id=529146008]
 
-[node name="Player" parent="." unique_id=367812502 instance=ExtResource("1_ci6au")]
+[node name="Player" parent="." unique_id=524698352 instance=ExtResource("1_ci6au")]
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=331011483]
 z_index = -1
@@ -23,4 +23,4 @@ color = Color(1, 0.7722248, 0.23667037, 1)
 energy = 3.0
 shadow_enabled = true
 texture = ExtResource("2_p3ir5")
-script = ExtResource("3_myvm1")
+script = ExtResource("3_p3ir5")

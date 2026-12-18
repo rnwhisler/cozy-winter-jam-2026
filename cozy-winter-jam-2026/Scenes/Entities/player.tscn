@@ -1,18 +1,20 @@
-[gd_scene format=3 uid="uid://jhcspvefjab8"]
+[gd_scene format=3 uid="uid://csbkxt54j6hbx"]
 
-[ext_resource type="Script" uid="uid://bl42p2o2quq4" path="res://Scripts/player.gd" id="1_nqm6o"]
+[ext_resource type="Script" uid="uid://dftgo77ftq3gb" path="res://Scripts/Entity/player.gd" id="1_nqm6o"]
+[ext_resource type="PackedScene" uid="uid://cps2u2pawbxiw" path="res://Scenes/Entities/entity.tscn" id="1_qbyki"]
 [ext_resource type="Texture2D" uid="uid://bna7j5kfnsh4k" path="res://icon.svg" id="2_qbyki"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_cvnsp"]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_svftf"]
 radius = 70.0
+height = 140.0
 
-[node name="Player" type="CharacterBody2D" unique_id=367812502]
+[node name="Player" unique_id=524698352 instance=ExtResource("1_qbyki")]
 script = ExtResource("1_nqm6o")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2843014]
+[node name="Sprite2D" parent="." index="0" unique_id=196216296]
 texture = ExtResource("2_qbyki")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1261173689]
-shape = SubResource("CircleShape2D_cvnsp")
+[node name="CollisionShape2D" parent="." index="1" unique_id=959470688]
+shape = SubResource("CapsuleShape2D_svftf")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1174730112]
+[node name="Camera2D" type="Camera2D" parent="." index="5" unique_id=1679003500]

@@ -1,20 +1,15 @@
-extends "res://Scenes/Entities/EntityClass.gd"
+extends Entity
 
-enum State{
-	IDLE,
-	RUN
-}
-var move_speed: float = 300.0
 var move_direction: Vector2
-var state: State = State.IDLE
+
 
 func _ready() -> void:
-	print("hi")
+	pass
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	handle_movement()
-	move_and_slide()
+	super(_delta)
 
 
 func handle_movement() -> void:
