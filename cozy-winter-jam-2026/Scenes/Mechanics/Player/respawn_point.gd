@@ -13,7 +13,7 @@ signal onEntered(respawnPoint: Node2D);
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	$Area2D.area_entered.connect(onEnter);
+	$Area2D.body_entered.connect(onEnter);
 	pass # Replace with function body.
 
 
