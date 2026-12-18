@@ -21,12 +21,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 	
-	
-<<<<<<< HEAD
-func onEnter(body: Node2D):
-=======
-func onEnter() -> void:
->>>>>>> 89b8affebc447750765471039def0d7af13fbced
+
+func onEnter(body: Node2D) -> void:
 	print("entered area")
 	hasEntered = true;
 	onEntered.emit(self);
