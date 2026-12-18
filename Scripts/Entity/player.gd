@@ -84,13 +84,13 @@ func updateAnimation() -> void:
 		if ($AnimatedSprite2D.animation != "walk_front"):
 			$AnimatedSprite2D.play("walk_front")
 	if(state == State.RUN and facing_direction == Vector2(1, 0)):
-		if ($AnimatedSprite2D.animation != "walk_front"):
+		if ($AnimatedSprite2D.animation != "walk_side"):
 			$AnimatedSprite2D.flip_h = false;
-			$AnimatedSprite2D.play("walk_front")
+			$AnimatedSprite2D.play("walk_side")
 	if(state == State.RUN and facing_direction == Vector2(-1, 0)):
-		if ($AnimatedSprite2D.animation != "walk_front"):
+		if ($AnimatedSprite2D.animation != "walk_side"):
 			$AnimatedSprite2D.flip_h = true;
-			$AnimatedSprite2D.play("walk_front")
+			$AnimatedSprite2D.play("walk_side")
 
 func handle_movement() -> void:
 	move_direction.x = int(Input.is_action_pressed("right")) - int(Input.is_action_pressed("left"))
