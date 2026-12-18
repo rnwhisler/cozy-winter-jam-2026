@@ -2,8 +2,24 @@
 
 [ext_resource type="Script" uid="uid://ll6qpu1ug8fo" path="res://Scripts/Entity/entity.gd" id="1_5jyb3"]
 [ext_resource type="PackedScene" uid="uid://1p56bi3008i3" path="res://Scenes/Support/hurtbox.tscn" id="2_5jyb3"]
+[ext_resource type="Texture2D" uid="uid://bna7j5kfnsh4k" path="res://icon.svg" id="3_75tje"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_buhsh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pk8un"]
+atlas = ExtResource("3_75tje")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a1rq5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pk8un")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Entity" type="CharacterBody2D" unique_id=524698352]
 motion_mode = 1
@@ -11,12 +27,11 @@ safe_margin = 0.4
 script = ExtResource("1_5jyb3")
 metadata/_edit_horizontal_guides_ = [914.0]
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=196216296]
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=959470688]
 unique_name_in_owner = true
 shape = SubResource("CapsuleShape2D_buhsh")
 
 [node name="Hurtbox" parent="." unique_id=1984458090 instance=ExtResource("2_5jyb3")]
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=137582809]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=277914226]
+sprite_frames = SubResource("SpriteFrames_a1rq5")

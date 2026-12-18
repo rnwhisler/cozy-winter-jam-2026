@@ -26,6 +26,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
+	if(state == State.IDLE):
+		$AnimatedSprite2D.play("idle");
 	_attack_process(_delta)
 
 
