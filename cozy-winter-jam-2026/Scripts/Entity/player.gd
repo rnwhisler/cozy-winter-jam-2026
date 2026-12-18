@@ -2,6 +2,8 @@ extends Entity
 
 var move_direction: Vector2
 
+const MAXHEALTH : float = 10.0;
+
 
 func _init() -> void:
 	init_player_stats()
@@ -10,11 +12,22 @@ func _init() -> void:
 func init_player_stats() -> void:
 	move_speed = 300.0
 	damage = 1.0
-	health = 10.0
+	health = MAXHEALTH
+	
 
 
 func _ready() -> void:
 	super()
+	
+func respawn() -> void:
+	var respawnManager = $RespawnManager;
+	var respawnPosition = respawnManager.currentRespawn;
+	init_player_stats();
+	position = respawnPosition;
+	
+func handle_death() -> void:
+	super.handle_death();
+	respawn();
 
 
 func _physics_process(_delta: float) -> void:
