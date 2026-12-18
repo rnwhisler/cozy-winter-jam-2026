@@ -29,9 +29,22 @@ func handle_death() -> void:
 	super.handle_death();
 	print("Player Dying")
 	respawn();
+	
+func handle_attack() -> bool:
+	if(Input.is_action_just_pressed("Attack")):
+		var enemyHit : bool = false;
+		enemyHit = await $Hitbox.attack();
+		print(enemyHit);
+		return enemyHit;
+	return false;
+		
 
+func _attack_process(_delta: float) -> void:
+	#print("Attack process")
+	handle_attack();
 
 func _physics_process(_delta: float) -> void:
+	#print("Physics Process");
 	handle_movement()
 	super(_delta)
 

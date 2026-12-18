@@ -13,7 +13,7 @@ height = 140.0
 radius = 60.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a1rq5"]
-size = Vector2(80, 30)
+size = Vector2(80, 131)
 
 [node name="Player" unique_id=524698352 instance=ExtResource("1_qbyki")]
 script = ExtResource("1_nqm6o")
@@ -31,9 +31,11 @@ debug_color = Color(0.9950015, 0, 0.22043523, 0.41960785)
 [node name="Camera2D" type="Camera2D" parent="." index="4" unique_id=1679003500]
 
 [node name="Hitbox" parent="." index="5" unique_id=1487764330 instance=ExtResource("4_svftf")]
+visible = false
+collision_layer = 4
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" index="0" unique_id=914196920]
-position = Vector2(60, 0)
+position = Vector2(119, 0.5)
 shape = SubResource("RectangleShape2D_a1rq5")
 debug_color = Color(0, 0.6486601, 0.1836029, 0.41960785)
