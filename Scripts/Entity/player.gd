@@ -9,6 +9,11 @@ const MAXHEALTH : float = 10.0;
 func _init() -> void:
 	init_player_stats()
 
+func _process(_delta: float) -> void:
+	super._process(_delta)
+	if(state == State.IDLE):
+		if ($AnimatedSprite2D.animation != "idle_front"):
+			$AnimatedSprite2D.play("idle_front")
 
 func init_player_stats() -> void:
 	move_speed = 300.0
@@ -32,13 +37,20 @@ func handle_death() -> void:
 	respawn();
 	
 func handle_attack() -> bool:
+	if(state == State.ATTACK):
+		return false;
 	if(Input.is_action_just_pressed("Attack")):
+		state = State.ATTACK
+		$AnimatedSprite2D.play("swing_front");
 		var enemyHit : bool = false;
 		var mouse_pos = get_global_mouse_position();
 		var player_pos = global_position
 		var mouseAngle : float = atan2((mouse_pos.y - player_pos.y), (mouse_pos.x - player_pos.x));
 		enemyHit = await $Hitbox.attack(mouseAngle);
 		print(enemyHit);
+		
+		await $AnimatedSprite2D.animation_finished;
+		state = State.IDLE;
 		return enemyHit;
 	return false;
 		

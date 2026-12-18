@@ -3,14 +3,14 @@ extends PointLight2D
 var rng = RandomNumberGenerator.new();
 var timePassed : float = 0;
 
-const MINENERGY : float = 3.0;
-const MAXENERGY : float = 4.0;
+@export var MINENERGY : float = 3.0;
+@export var MAXENERGY : float = 4.0;
 
-const MINSIZE : float = 1.0;
-const MAXSIZE : float = 1.1;
+@export var MINSIZE : float = 1.0;
+@export var MAXSIZE : float = 1.1;
 
-const LOWERTIME : float = .3;
-const UPPERTIME : float = .5;
+@export var LOWERTIME : float = .3;
+@export var UPPERTIME : float = .5;
 
 var currentRandTime : float = rng.randf_range(LOWERTIME, UPPERTIME);
 
