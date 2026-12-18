@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b6a35ku4ntny1"]
+
+[ext_resource type="Script" uid="uid://d3brnkilpl781" path="res://respawnPoint.gd" id="1_l3eq6"]
+[ext_resource type="Script" uid="uid://m3hrmkgjrk8b" path="res://Scenes/area_2d.gd" id="2_v6h20"]
+[ext_resource type="Script" uid="uid://d4jo8nh428f8o" path="res://Scenes/collision_shape_2d.gd" id="3_7lvy0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8jbr2"]
+size = Vector2(56.5, 53)
+
+[node name="RespawnPoint" type="Node2D" unique_id=1690910351 groups=["PlayerRespawn"]]
+script = ExtResource("1_l3eq6")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=396420405]
+script = ExtResource("2_v6h20")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=404439278]
+shape = SubResource("RectangleShape2D_8jbr2")
+script = ExtResource("3_7lvy0")
