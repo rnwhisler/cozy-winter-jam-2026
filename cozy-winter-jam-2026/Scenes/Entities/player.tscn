@@ -3,10 +3,17 @@
 [ext_resource type="Script" uid="uid://dftgo77ftq3gb" path="res://Scripts/Entity/player.gd" id="1_nqm6o"]
 [ext_resource type="PackedScene" uid="uid://cps2u2pawbxiw" path="res://Scenes/Entities/entity.tscn" id="1_qbyki"]
 [ext_resource type="Texture2D" uid="uid://bna7j5kfnsh4k" path="res://icon.svg" id="2_qbyki"]
+[ext_resource type="PackedScene" uid="uid://b2cbekh5xwe61" path="res://Scenes/Support/hitbox.tscn" id="4_svftf"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_svftf"]
 radius = 70.0
 height = 140.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qbyki"]
+radius = 60.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a1rq5"]
+size = Vector2(80, 30)
 
 [node name="Player" unique_id=524698352 instance=ExtResource("1_qbyki")]
 script = ExtResource("1_nqm6o")
@@ -17,4 +24,16 @@ texture = ExtResource("2_qbyki")
 [node name="CollisionShape2D" parent="." index="1" unique_id=959470688]
 shape = SubResource("CapsuleShape2D_svftf")
 
-[node name="Camera2D" type="Camera2D" parent="." index="5" unique_id=1679003500]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" parent_id_path=PackedInt32Array(1984458090) index="0" unique_id=617692319]
+shape = SubResource("CircleShape2D_qbyki")
+debug_color = Color(0.9950015, 0, 0.22043523, 0.41960785)
+
+[node name="Camera2D" type="Camera2D" parent="." index="4" unique_id=1679003500]
+
+[node name="Hitbox" parent="." index="5" unique_id=1487764330 instance=ExtResource("4_svftf")]
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" index="0" unique_id=914196920]
+position = Vector2(60, 0)
+shape = SubResource("RectangleShape2D_a1rq5")
+debug_color = Color(0, 0.6486601, 0.1836029, 0.41960785)

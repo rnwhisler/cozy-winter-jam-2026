@@ -2,7 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://jhcspvefjab8" path="res://Scenes/Entities/player.tscn" id="1_ci6au"]
 [ext_resource type="Texture2D" uid="uid://c1hobh7alpnnn" path="res://Assets/Lighting/fireTexture.png" id="2_p3ir5"]
+<<<<<<< HEAD
 [ext_resource type="Script" uid="uid://br46p1pkj4ar5" path="res://Scenes/point_light_2d.gd" id="3_myvm1"]
+=======
+[ext_resource type="Script" uid="uid://br46p1pkj4ar5" path="res://Scripts/point_light_2d.gd" id="3_p3ir5"]
+[ext_resource type="PackedScene" uid="uid://ct1ewuwacm2gn" path="res://Scenes/Entities/Enemies/enemy_type_1.tscn" id="4_myvm1"]
+>>>>>>> 7129c3a8d2a58275031f04dd326c01a2f1ddb5c3
 
 [node name="Map" type="Node2D" unique_id=529146008]
 
@@ -24,4 +29,14 @@ color = Color(1, 0.7722248, 0.23667037, 1)
 energy = 3.0
 shadow_enabled = true
 texture = ExtResource("2_p3ir5")
+<<<<<<< HEAD
 script = ExtResource("3_myvm1")
+=======
+script = ExtResource("3_p3ir5")
+
+[node name="EnemyType1" parent="." unique_id=1408060914 instance=ExtResource("4_myvm1")]
+position = Vector2(1503, 614)
+
+[node name="EnemyType2" parent="." unique_id=1175146984 instance=ExtResource("4_myvm1")]
+position = Vector2(424, 822)
+>>>>>>> 7129c3a8d2a58275031f04dd326c01a2f1ddb5c3

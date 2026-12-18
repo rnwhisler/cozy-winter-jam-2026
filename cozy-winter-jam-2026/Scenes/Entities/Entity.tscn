@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://cps2u2pawbxiw"]
 
 [ext_resource type="Script" uid="uid://ll6qpu1ug8fo" path="res://Scripts/Entity/entity.gd" id="1_5jyb3"]
-[ext_resource type="PackedScene" uid="uid://b2cbekh5xwe61" path="res://Scenes/Support/hitbox.tscn" id="1_g63h8"]
 [ext_resource type="PackedScene" uid="uid://1p56bi3008i3" path="res://Scenes/Support/hurtbox.tscn" id="2_5jyb3"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_buhsh"]
@@ -15,8 +14,6 @@ metadata/_edit_horizontal_guides_ = [914.0]
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=959470688]
 unique_name_in_owner = true
 shape = SubResource("CapsuleShape2D_buhsh")
-
-[node name="Hitbox" parent="." unique_id=1487764330 instance=ExtResource("1_g63h8")]
 
 [node name="Hurtbox" parent="." unique_id=1984458090 instance=ExtResource("2_5jyb3")]
 

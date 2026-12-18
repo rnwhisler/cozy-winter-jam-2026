@@ -3,5 +3,7 @@
 [ext_resource type="Script" uid="uid://bt3bekqsdopp7" path="res://Scripts/Support/hurtbox.gd" id="1_nuoum"]
 
 [node name="Hurtbox" type="Area2D" unique_id=1984458090]
+collision_layer = 2
+collision_mask = 0
 monitoring = false
 script = ExtResource("1_nuoum")
