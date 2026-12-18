@@ -4,11 +4,13 @@
 [ext_resource type="PackedScene" uid="uid://cps2u2pawbxiw" path="res://Scenes/Entities/Entity.tscn" id="1_qbyki"]
 [ext_resource type="Texture2D" uid="uid://dvlyoh20cpp0o" path="res://Assets/Entities/Player/Mouse Idle Front-Sheet.png" id="3_svftf"]
 [ext_resource type="Texture2D" uid="uid://w7sftrkfx1qv" path="res://Assets/Entities/Player/Mouse Swing Front-Sheet.png" id="4_a1rq5"]
+[ext_resource type="Texture2D" uid="uid://8n4157nikgea" path="res://Assets/Entities/Player/Mouse Idle Back-Sheet.png" id="4_kvkok"]
 [ext_resource type="PackedScene" uid="uid://b2cbekh5xwe61" path="res://Scenes/Support/hitbox.tscn" id="4_svftf"]
 [ext_resource type="Texture2D" uid="uid://dow6814nd5pbt" path="res://Assets/Entities/Player/Mose Idle Side.png" id="5_y18yp"]
 [ext_resource type="PackedScene" uid="uid://bo6qtnl7ckau8" path="res://Scenes/FireLight.tscn" id="6_yqx0t"]
 [ext_resource type="Texture2D" uid="uid://b5jdjqfk0rmjd" path="res://Assets/Entities/Player/Mouse Walk Back-Sheet.png" id="7_14y0q"]
 [ext_resource type="Texture2D" uid="uid://cd1yqcsjpj3c0" path="res://Assets/Entities/Player/Mouse Walk Front-Sheet.png" id="7_85s6f"]
+[ext_resource type="Texture2D" uid="uid://bd8xoqej15h3s" path="res://Assets/Entities/Player/Mouse Swing Back-Sheet.png" id="7_at1v1"]
 [ext_resource type="Texture2D" uid="uid://cor4ly6k1dkrj" path="res://Assets/Entities/Player/Mouse Swing Side-Sheet.png" id="7_f5ba2"]
 [ext_resource type="Script" uid="uid://cyu2h13e7vm8q" path="res://Scenes/Entities/rich_text_label.gd" id="7_ofjh0"]
 [ext_resource type="Texture2D" uid="uid://bosmqq8bryuoa" path="res://Assets/Entities/Player/Mouse Walk Side-Sheet.png" id="8_85s6f"]
@@ -19,6 +21,18 @@ height = 140.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qbyki"]
 radius = 60.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5emx0"]
+atlas = ExtResource("4_kvkok")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_04g10"]
+atlas = ExtResource("4_kvkok")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2xivm"]
+atlas = ExtResource("4_kvkok")
+region = Rect2(64, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_75tje"]
 atlas = ExtResource("3_svftf")
@@ -55,6 +69,26 @@ region = Rect2(32, 0, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_kvkok"]
 atlas = ExtResource("5_y18yp")
 region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u4xwb"]
+atlas = ExtResource("7_at1v1")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wsp85"]
+atlas = ExtResource("7_at1v1")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ihn7"]
+atlas = ExtResource("7_at1v1")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_likui"]
+atlas = ExtResource("7_at1v1")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dsrad"]
+atlas = ExtResource("7_at1v1")
+region = Rect2(128, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yqx0t"]
 atlas = ExtResource("4_a1rq5")
@@ -188,6 +222,20 @@ region = Rect2(96, 0, 32, 32)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_5emx0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_04g10")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2xivm")
+}],
+"loop": 1,
+"name": &"idle_back",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_75tje")
 }, {
 "duration": 1.0,
@@ -227,6 +275,26 @@ animations = [{
 "loop": 1,
 "name": &"idle_side",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u4xwb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wsp85")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ihn7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_likui")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dsrad")
+}],
+"loop": 0,
+"name": &"swing_back",
+"speed": 14.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -378,7 +446,7 @@ debug_color = Color(0.9950015, 0, 0.22043523, 0.41960785)
 position = Vector2(-1.9999999, 6.9999995)
 scale = Vector2(5.07, 5.07)
 sprite_frames = SubResource("SpriteFrames_oe8vs")
-animation = &"swing_side"
+animation = &"swing_back"
 
 [node name="Camera2D" type="Camera2D" parent="." index="4" unique_id=1679003500]
 

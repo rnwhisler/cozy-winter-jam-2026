@@ -47,7 +47,7 @@ func handle_attack() -> bool:
 		if(state == State.ATTACK and mouseAngle > PI/4 and mouseAngle <= 3*PI/4):
 			$AnimatedSprite2D.play("swing_front");
 		if(state == State.ATTACK and mouseAngle > -3*PI/4 and mouseAngle <= -PI/4):
-			$AnimatedSprite2D.play("swing_front");
+			$AnimatedSprite2D.play("swing_back");
 		if(state == State.ATTACK and mouseAngle > -PI/4 and mouseAngle <= PI/4):
 			$AnimatedSprite2D.flip_h = false;
 			$AnimatedSprite2D.play("swing_side");
@@ -79,8 +79,8 @@ func updateAnimation() -> void:
 		return
 	# IDLE
 	if(state == State.IDLE and facing_direction == Vector2(0, 1)):
-		if ($AnimatedSprite2D.animation != "idle_front"):
-			$AnimatedSprite2D.play("idle_front")
+		if ($AnimatedSprite2D.animation != "idle_back"):
+			$AnimatedSprite2D.play("idle_back")
 	if(state == State.IDLE and facing_direction == Vector2(0, -1)):
 		if ($AnimatedSprite2D.animation != "idle_front"):
 			$AnimatedSprite2D.play("idle_front")
