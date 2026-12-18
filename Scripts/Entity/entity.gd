@@ -5,6 +5,9 @@ signal death()
 signal healthChanged(oldHealth : float, newHealth : float)
 signal damageTaken(damage : float)
 
+var move_direction: Vector2 = Vector2(0.0, 0.0);
+var facing_direction : Vector2 = Vector2(0.0, 0.0);
+
 enum State{
 	IDLE,
 	RUN,

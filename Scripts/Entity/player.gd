@@ -1,16 +1,12 @@
 class_name Player
 extends Entity
 
-var move_direction: Vector2
-
 func _init() -> void:
 	init_player_stats()
 
 func _process(_delta: float) -> void:
 	super._process(_delta)
-	if(state == State.IDLE):
-		if ($AnimatedSprite2D.animation != "idle_front"):
-			$AnimatedSprite2D.play("idle_front")
+	updateAnimation()
 
 func init_player_stats() -> void:
 	move_speed = 300.0
@@ -63,8 +59,53 @@ func _physics_process(_delta: float) -> void:
 	handle_movement()
 	super(_delta)
 
+func updateAnimation() -> void:
+	# IDLE
+	if(state == State.IDLE and facing_direction == Vector2(0, 1)):
+		if ($AnimatedSprite2D.animation != "idle_front"):
+			$AnimatedSprite2D.play("idle_front")
+	if(state == State.IDLE and facing_direction == Vector2(0, -1)):
+		if ($AnimatedSprite2D.animation != "idle_front"):
+			$AnimatedSprite2D.play("idle_front")
+	if(state == State.IDLE and facing_direction == Vector2(1, 0)):
+		if ($AnimatedSprite2D.animation != "idle_side"):
+			$AnimatedSprite2D.flip_h = false;
+			$AnimatedSprite2D.play("idle_side")
+	if(state == State.IDLE and facing_direction == Vector2(-1, 0)):
+		if ($AnimatedSprite2D.animation != "idle_side"):
+			$AnimatedSprite2D.flip_h = true;
+			$AnimatedSprite2D.play("idle_side")
+	
+	#WALK
+	if(state == State.RUN and facing_direction == Vector2(0, 1)):
+		if ($AnimatedSprite2D.animation != "walk_front"):
+			$AnimatedSprite2D.play("walk_front")
+	if(state == State.RUN and facing_direction == Vector2(0, -1)):
+		if ($AnimatedSprite2D.animation != "walk_front"):
+			$AnimatedSprite2D.play("walk_front")
+	if(state == State.RUN and facing_direction == Vector2(1, 0)):
+		if ($AnimatedSprite2D.animation != "walk_front"):
+			$AnimatedSprite2D.flip_h = false;
+			$AnimatedSprite2D.play("walk_front")
+	if(state == State.RUN and facing_direction == Vector2(-1, 0)):
+		if ($AnimatedSprite2D.animation != "walk_front"):
+			$AnimatedSprite2D.flip_h = true;
+			$AnimatedSprite2D.play("walk_front")
 
 func handle_movement() -> void:
 	move_direction.x = int(Input.is_action_pressed("right")) - int(Input.is_action_pressed("left"))
 	move_direction.y = int(Input.is_action_pressed("down")) - int(Input.is_action_pressed("up"))
-	set_velocity(move_direction.normalized() * move_speed)
+	if(move_direction.x == 0 and move_direction.y == 0):
+		state = State.IDLE;
+	else:
+		if(abs(move_direction.x) > abs(move_direction.y) and move_direction.x > 0):
+			facing_direction = Vector2(1, 0);
+		if(abs(move_direction.x) > abs(move_direction.y) and move_direction.x < 0):
+			facing_direction = Vector2(-1, 0);
+		if(abs(move_direction.x) < abs(move_direction.y) and move_direction.y > 0):
+			facing_direction = Vector2(0, -1);
+		if(abs(move_direction.x) < abs(move_direction.y) and move_direction.y < 0):
+			facing_direction = Vector2(0, 1);
+			
+		state = State.RUN;
+	set_velocity(move_direction.normalized() * move_speed);
