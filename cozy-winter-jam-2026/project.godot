@@ -24,6 +24,10 @@ window/size/viewport_height=1080
 
 project/assembly_name="Cozy Winter Jam 2026"
 
+[global_group]
+
+PlayerRespawn="this is where the player should respawn"
+
 [input]
 
 up={
