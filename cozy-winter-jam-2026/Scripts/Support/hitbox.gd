@@ -5,7 +5,7 @@ extends Area2D
 
 
 func _ready() -> void:
-	self.area_entered.connect(areaEntered)
+	area_entered.connect(areaEntered)
 
 
 func _process(_delta: float) -> void:

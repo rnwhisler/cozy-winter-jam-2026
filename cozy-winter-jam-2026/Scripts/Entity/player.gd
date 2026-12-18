@@ -3,8 +3,18 @@ extends Entity
 var move_direction: Vector2
 
 
+func _init() -> void:
+	init_player_stats()
+
+
+func init_player_stats() -> void:
+	move_speed = 300.0
+	damage = 1.0
+	health = 10.0
+
+
 func _ready() -> void:
-	pass
+	super()
 
 
 func _physics_process(_delta: float) -> void:
