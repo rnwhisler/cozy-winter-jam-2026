@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://doedgr724gyrm"]
+
+[ext_resource type="PackedScene" uid="uid://dvgi6pud1wlbb" path="res://Scenes/Entities/enemy.tscn" id="1_j4vuu"]
+[ext_resource type="Script" uid="uid://htab1hqwycgf" path="res://Scenes/Entities/Enemies/enemy_type_2.gd" id="2_2bsug"]
+[ext_resource type="Texture2D" uid="uid://dgd5hgrs208yv" path="res://Assets/Entities/Enemies/Long_Range_Enemy.png" id="2_dwqmk"]
+[ext_resource type="PackedScene" uid="uid://ba0r4nfph3lac" path="res://Scenes/Entities/Enemies/enemy_projectile.tscn" id="4_jcrq6"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dwqmk"]
+radius = 80.0
+height = 250.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2bsug"]
+radius = 110.0
+height = 275.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ge2ll"]
+radius = 1500.0
+
+[node name="Enemy_Type_2" unique_id=524698352 instance=ExtResource("1_j4vuu")]
+collision_mask = 0
+script = ExtResource("2_2bsug")
+
+[node name="Sprite2D" parent="." index="0" unique_id=196216296]
+texture = ExtResource("2_dwqmk")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=959470688]
+position = Vector2(0, 20)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_dwqmk")
+debug_color = Color(0, 0.6, 0.69803923, 0.08627451)
+
+[node name="CollisionShape2D" parent="Hurtbox" parent_id_path=PackedInt32Array(1984458090) index="0" unique_id=212022940]
+position = Vector2(0, 20)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_2bsug")
+debug_color = Color(0.9490196, 0.21176471, 0.23921569, 0.09803922)
+
+[node name="CollisionShape2D" parent="DetectionArea" parent_id_path=PackedInt32Array(1594469883) index="0" unique_id=54859386]
+shape = SubResource("CircleShape2D_ge2ll")
+
+[node name="EnemyProjectile" parent="." index="5" unique_id=67382558 instance=ExtResource("4_jcrq6")]

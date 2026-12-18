@@ -4,10 +4,12 @@
 [ext_resource type="PackedScene" uid="uid://ct1ewuwacm2gn" path="res://Scenes/Entities/Enemies/enemy_type_1.tscn" id="2_p3ir5"]
 [ext_resource type="PackedScene" uid="uid://dbjw6uhdjexxl" path="res://Scenes/Mechanics/Player/RespawnManager.tscn" id="3_p3ir5"]
 [ext_resource type="PackedScene" uid="uid://b6a35ku4ntny1" path="res://Scenes/Mechanics/Player/RespawnPoint.tscn" id="4_myvm1"]
+[ext_resource type="PackedScene" uid="uid://doedgr724gyrm" path="res://Scenes/Entities/Enemies/enemy_type_2.tscn" id="5_q0mm3"]
 
 [node name="Map" type="Node2D" unique_id=1274981148]
 
 [node name="Player" parent="." unique_id=524698352 instance=ExtResource("1_26yhd")]
+position = Vector2(-29, 73)
 
 [node name="RespawnManager" parent="Player" unique_id=1907955319 instance=ExtResource("3_p3ir5")]
 
@@ -24,3 +26,6 @@ position = Vector2(536, 366)
 
 [node name="EnemyType3" parent="." unique_id=669329597 instance=ExtResource("2_p3ir5")]
 position = Vector2(1119, 776)
+
+[node name="Enemy_Type_2" parent="." unique_id=1272569896 instance=ExtResource("5_q0mm3")]
+position = Vector2(2224, 1310)
