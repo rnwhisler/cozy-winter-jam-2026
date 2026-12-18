@@ -22,7 +22,7 @@ func _process(delta: float) -> void:
 	pass
 	
 	
-func onEnter():
+func onEnter(body: Node2D):
 	print("entered area")
 	hasEntered = true;
 	onEntered.emit(self);
