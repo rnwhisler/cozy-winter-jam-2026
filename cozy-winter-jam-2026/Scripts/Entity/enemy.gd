@@ -2,7 +2,6 @@ class_name Enemy extends Entity
 
 var target: Player
 
-
 func _init() -> void:
 	init_enemy_stats()
 
@@ -36,6 +35,17 @@ func _process(_delta: float) -> void:
 	else:
 		state = State.IDLE
 		target = null
+		
+func prepareAttack() -> void:
+	await get_tree().create_timer(1).timeout;
+
+func handle_attack() -> bool:
+	await prepareAttack();
+	return false;
+	
+func _attack_process(_delta: float) -> void:
+	super._attack_process(_delta)
+	handle_attack()
 
 func _physics_process(_delta: float) -> void:
 	super(_delta)

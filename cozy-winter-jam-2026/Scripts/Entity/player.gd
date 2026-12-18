@@ -44,6 +44,7 @@ func handle_attack() -> bool:
 		
 
 func _attack_process(_delta: float) -> void:
+	super._attack_process(_delta)
 	#print("Attack process")
 	handle_attack();
 
