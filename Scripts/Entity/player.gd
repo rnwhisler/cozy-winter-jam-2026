@@ -3,8 +3,11 @@ extends Entity
 
 var move_direction: Vector2
 
+@onready var hud: PlayerUI = $CanvasLayer
+
 func _init() -> void:
 	init_player_stats()
+	
 
 func _process(_delta: float) -> void:
 	super._process(_delta)
@@ -15,12 +18,14 @@ func _process(_delta: float) -> void:
 func init_player_stats() -> void:
 	move_speed = 300.0
 	damage = 1.0
-	_setHealth(MAXHEALTH);
-	
+
+func init_ui() -> void:
+	update_ui(health, MAXHEALTH) #should be equal values
 
 
 func _ready() -> void:
 	super()
+	init_ui()
 
 	
 func respawn() -> void:
@@ -68,3 +73,15 @@ func handle_movement() -> void:
 	move_direction.x = int(Input.is_action_pressed("right")) - int(Input.is_action_pressed("left"))
 	move_direction.y = int(Input.is_action_pressed("down")) - int(Input.is_action_pressed("up"))
 	set_velocity(move_direction.normalized() * move_speed)
+
+func _setHealth(amount : float) -> void:
+	var old_health: float = health
+	super(amount)
+	update_ui(old_health, health)
+	
+
+func update_ui(old_health: float, new_health: float) -> void:
+	print("update_ui function called")
+	if hud is PlayerUI:
+		print("hud is playerui")
+	hud.updateHealth(old_health, new_health)

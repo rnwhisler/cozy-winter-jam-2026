@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://csbkxt54j6hbx"]
 
 [ext_resource type="Script" uid="uid://dftgo77ftq3gb" path="res://Scripts/Entity/player.gd" id="1_nqm6o"]
-[ext_resource type="PackedScene" uid="uid://cps2u2pawbxiw" path="res://Scenes/Entities/Entity.tscn" id="1_qbyki"]
+[ext_resource type="PackedScene" uid="uid://cps2u2pawbxiw" path="res://Scenes/Entities/entity.tscn" id="1_qbyki"]
 [ext_resource type="Texture2D" uid="uid://dvlyoh20cpp0o" path="res://Assets/Entities/Player/Mouse Idle Front-Sheet.png" id="3_svftf"]
 [ext_resource type="Texture2D" uid="uid://w7sftrkfx1qv" path="res://Assets/Entities/Player/Mouse Swing Front-Sheet.png" id="4_a1rq5"]
 [ext_resource type="PackedScene" uid="uid://b2cbekh5xwe61" path="res://Scenes/Support/hitbox.tscn" id="4_svftf"]
 [ext_resource type="PackedScene" uid="uid://bo6qtnl7ckau8" path="res://Scenes/FireLight.tscn" id="6_yqx0t"]
-[ext_resource type="Script" uid="uid://cyu2h13e7vm8q" path="res://Scenes/Entities/rich_text_label.gd" id="7_ofjh0"]
+[ext_resource type="PackedScene" uid="uid://dtr15gqt66p1h" path="res://Scenes/Support/PlayerUI.tscn" id="7_ofjh0"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_svftf"]
 radius = 70.0
@@ -90,33 +90,22 @@ size = Vector2(80, 131)
 [node name="Player" unique_id=524698352 instance=ExtResource("1_qbyki")]
 script = ExtResource("1_nqm6o")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." index="0" unique_id=1722368084]
-
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer" index="0" unique_id=307440032]
-offset_left = -77.0
-offset_top = -111.0
-offset_right = 78.0
-offset_bottom = -71.0
-bbcode_enabled = true
-text = "Health: "
-script = ExtResource("7_ofjh0")
-
-[node name="CollisionShape2D" parent="." index="1" unique_id=959470688]
+[node name="CollisionShape2D" parent="." index="0" unique_id=959470688]
 shape = SubResource("CapsuleShape2D_svftf")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" parent_id_path=PackedInt32Array(1984458090) index="0" unique_id=617692319]
 shape = SubResource("CircleShape2D_qbyki")
 debug_color = Color(0.9950015, 0, 0.22043523, 0.41960785)
 
-[node name="AnimatedSprite2D" parent="." index="3" unique_id=277914226]
+[node name="AnimatedSprite2D" parent="." index="2" unique_id=277914226]
 position = Vector2(-1.9999999, 6.9999995)
 scale = Vector2(5.07, 5.07)
 sprite_frames = SubResource("SpriteFrames_oe8vs")
 animation = &"swing_front"
 
-[node name="Camera2D" type="Camera2D" parent="." index="4" unique_id=1679003500]
+[node name="Camera2D" type="Camera2D" parent="." index="3" unique_id=1679003500]
 
-[node name="Hitbox" parent="." index="5" unique_id=1487764330 instance=ExtResource("4_svftf")]
+[node name="Hitbox" parent="." index="4" unique_id=1487764330 instance=ExtResource("4_svftf")]
 collision_layer = 4
 collision_mask = 4
 
@@ -125,10 +114,12 @@ position = Vector2(117, 2)
 shape = SubResource("RectangleShape2D_a1rq5")
 debug_color = Color(0, 0.6486601, 0.1836029, 0.41960785)
 
-[node name="FireLight" parent="." index="6" unique_id=478141299 instance=ExtResource("6_yqx0t")]
+[node name="FireLight" parent="." index="5" unique_id=478141299 instance=ExtResource("6_yqx0t")]
 position = Vector2(0, -1.0000005)
 scale = Vector2(1.984375, 1.8671875)
 color = Color(1, 0.7587858, 0.5491707, 1)
 energy = 0.93
 MINENERGY = 2.0
 MAXENERGY = 3.0
+
+[node name="CanvasLayer" parent="." index="6" unique_id=1298764235 instance=ExtResource("7_ofjh0")]
