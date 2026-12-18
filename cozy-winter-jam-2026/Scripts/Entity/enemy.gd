@@ -2,6 +2,8 @@ class_name Enemy extends Entity
 
 var target: Player
 
+var attack_speed : float;
+
 func _init() -> void:
 	init_enemy_stats()
 
@@ -10,6 +12,7 @@ func init_enemy_stats() -> void:
 	damage = 1.0
 	health = 5.0
 	move_speed = 100.0
+	attack_speed = 1.0;
 	
 func despawn() -> void:
 	queue_free()
