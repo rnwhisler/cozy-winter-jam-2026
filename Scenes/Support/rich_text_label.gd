@@ -8,6 +8,6 @@ func _ready() -> void:
 	label.bbcode_enabled = true
 
 
-func updateHealth(old_health: float, new_health: float):
+func update_health(new_health: float):
 	label.text = "Health: [color=green]%f[/color]" % new_health
 	print("updating health")

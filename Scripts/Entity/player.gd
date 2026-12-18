@@ -1,6 +1,8 @@
 class_name Player
 extends Entity
 
+@onready var hud: PlayerUI = $CanvasLayer
+
 func _init() -> void:
 	init_player_stats()
 	
@@ -12,13 +14,14 @@ func _process(_delta: float) -> void:
 func init_player_stats() -> void:
 	move_speed = 300.0
 	damage = 1.0
-	_setHealth(MAXHEALTH);
 	state = State.IDLE
 	
-
+func init_ui() -> void:
+	update_ui()
 
 func _ready() -> void:
 	super()
+	_setHealth(MAXHEALTH);
 	init_ui()
 
 	
@@ -128,3 +131,12 @@ func handle_movement() -> void:
 			
 		setState(State.RUN);
 	set_velocity(move_direction.normalized() * move_speed);
+
+
+func _setHealth(amount : float) -> void:
+	super(amount)
+	update_ui()
+
+func update_ui() -> void:
+	print("updating ui")
+	hud.update_health(health)

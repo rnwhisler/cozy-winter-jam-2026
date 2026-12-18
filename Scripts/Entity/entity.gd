@@ -2,7 +2,7 @@ class_name Entity
 extends CharacterBody2D
 
 signal death()
-signal healthChanged(oldHealth : float, newHealth : float)
+signal healthChanged(newHealth : float)
 signal damageTaken(damage : float)
 
 var move_direction: Vector2 = Vector2(0.0, 0.0);
@@ -47,9 +47,8 @@ func _process(_delta: float) -> void:
 	_attack_process(_delta)
 	
 func _setHealth(amount : float) -> void:
-	var oldHealth : float = health;
 	var newHealth : float = clampf(amount, 0, MAXHEALTH);
-	healthChanged.emit(oldHealth, newHealth);
+	healthChanged.emit(newHealth);
 	health = newHealth;
 
 

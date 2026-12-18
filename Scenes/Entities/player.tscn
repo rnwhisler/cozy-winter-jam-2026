@@ -12,8 +12,8 @@
 [ext_resource type="Texture2D" uid="uid://cd1yqcsjpj3c0" path="res://Assets/Entities/Player/Mouse Walk Front-Sheet.png" id="7_85s6f"]
 [ext_resource type="Texture2D" uid="uid://bd8xoqej15h3s" path="res://Assets/Entities/Player/Mouse Swing Back-Sheet.png" id="7_at1v1"]
 [ext_resource type="Texture2D" uid="uid://cor4ly6k1dkrj" path="res://Assets/Entities/Player/Mouse Swing Side-Sheet.png" id="7_f5ba2"]
-[ext_resource type="Script" uid="uid://cyu2h13e7vm8q" path="res://Scenes/Entities/rich_text_label.gd" id="7_ofjh0"]
 [ext_resource type="Texture2D" uid="uid://bosmqq8bryuoa" path="res://Assets/Entities/Player/Mouse Walk Side-Sheet.png" id="8_85s6f"]
+[ext_resource type="PackedScene" uid="uid://dtr15gqt66p1h" path="res://Scenes/Support/PlayerUI.tscn" id="14_at1v1"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_svftf"]
 radius = 70.0
@@ -423,6 +423,7 @@ size = Vector2(80, 131)
 
 [node name="Player" unique_id=524698352 instance=ExtResource("1_qbyki")]
 script = ExtResource("1_nqm6o")
+MAXHEALTH = null
 
 [node name="CollisionShape2D" parent="." index="0" unique_id=959470688]
 shape = SubResource("CapsuleShape2D_svftf")
@@ -456,4 +457,4 @@ energy = 0.93
 MINENERGY = 2.0
 MAXENERGY = 3.0
 
-[node name="CanvasLayer" parent="." index="6" unique_id=1298764235 instance=ExtResource("7_ofjh0")]
+[node name="CanvasLayer" parent="." index="6" unique_id=1298764235 instance=ExtResource("14_at1v1")]
