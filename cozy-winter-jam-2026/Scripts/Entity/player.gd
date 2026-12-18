@@ -1,3 +1,4 @@
+class_name Player
 extends Entity
 
 var move_direction: Vector2
