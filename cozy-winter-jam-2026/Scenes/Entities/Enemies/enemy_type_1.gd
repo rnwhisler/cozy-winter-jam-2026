@@ -1,6 +1,5 @@
 extends Enemy
 
-var attack_speed: float = 2.0
 var cooldown: float
 
 @onready var projectile: EnemyProjectile = $EnemyProjectile
@@ -24,6 +23,4 @@ func _physics_process(_delta: float) -> void:
 
 
 func attack() -> void:
-	var new_projectile: EnemyProjectile = projectile.duplicate()
-	add_child(new_projectile)
-	new_projectile.fire(target, self)
+	pass
