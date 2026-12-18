@@ -10,6 +10,14 @@ func _init() -> void:
 func init_enemy_stats() -> void:
 	damage = 1.0
 	health = 5.0
+	
+func despawn() -> void:
+	queue_free()
+	
+func handle_death() -> void:
+	super.handle_death()
+	print("EnemyDying")
+	despawn()
 
 
 func _ready() -> void:
