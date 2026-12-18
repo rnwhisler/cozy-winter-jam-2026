@@ -27,6 +27,7 @@ func respawn() -> void:
 	
 func handle_death() -> void:
 	super.handle_death();
+	print("Player Dying")
 	respawn();
 
 
