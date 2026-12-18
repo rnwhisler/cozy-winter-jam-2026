@@ -4,22 +4,19 @@ var cooldown: float
 
 @onready var projectile: EnemyProjectile = $EnemyProjectile
 
-func _ready() -> void:
-	cooldown = attack_speed
+func init_enemy_stats() -> void:
+	damage = 1.0
+	health = 5.0
+	move_speed = 50.0
+	attack_speed = 2.0;
+
+func handle_attack() -> bool:
 	super()
-
-
-func _physics_process(_delta: float) -> void:
-	super(_delta)
-	if state == State.ATTACK:
-		#rotation = get_angle_to(target.position)
+	if target == null:
+		return false
 		
-		if cooldown == attack_speed:
-			attack()
-		
-		cooldown -= _delta
-		if cooldown <= 0.0:
-			cooldown = attack_speed
+	attack()
+	return true
 
 
 func attack() -> void:

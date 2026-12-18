@@ -18,6 +18,8 @@ radius = 1500.0
 
 [node name="Enemy_Type_2" unique_id=524698352 instance=ExtResource("1_j4vuu")]
 collision_mask = 0
+motion_mode = 0
+safe_margin = 0.08
 script = ExtResource("2_2bsug")
 
 [node name="Sprite2D" parent="." index="0" unique_id=196216296]
