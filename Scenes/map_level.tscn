@@ -350,8 +350,6 @@ color = Color(0.099609375, 0.099609375, 0.099609375, 1)
 [node name="Enemy" parent="." unique_id=2009166688 instance=ExtResource("6_ymg2k")]
 position = Vector2(-759, 114)
 
-[node name="TutorialRoomBounds" type="Area2D" parent="." unique_id=744175965]
-
 [node name="LivingRoomBounds" type="Area2D" parent="." unique_id=1402151899]
 position = Vector2(1500, 0)
 monitoring = false
@@ -370,7 +368,6 @@ monitorable = false
 [node name="BedRoomBounds" type="Area2D" parent="." unique_id=840959031]
 monitoring = false
 monitorable = false
-
 [node name="CampFire" parent="." unique_id=899130088 instance=ExtResource("11_r3xot")]
 position = Vector2(-434, 7952)
 rateOfDecay = 0.1
