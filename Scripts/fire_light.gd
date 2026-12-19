@@ -1,3 +1,4 @@
+class_name FireLight
 extends PointLight2D
 
 var rng = RandomNumberGenerator.new();

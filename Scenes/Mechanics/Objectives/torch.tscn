@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cge5782ecq2yd"]
+
+[ext_resource type="Script" uid="uid://ygasdt1ydxso" path="res://Scenes/Mechanics/Objectives/torch.gd" id="1_j12lh"]
+[ext_resource type="PackedScene" uid="uid://bo6qtnl7ckau8" path="res://Scenes/FireLight.tscn" id="2_ybgk6"]
+
+[node name="Torch" type="Node2D" unique_id=1553460784]
+script = ExtResource("1_j12lh")
+
+[node name="TorchStick" type="Sprite2D" parent="." unique_id=1550667996]
+unique_name_in_owner = true
+
+[node name="Light" parent="." unique_id=478141299 instance=ExtResource("2_ybgk6")]
+unique_name_in_owner = true

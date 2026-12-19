@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bo6qtnl7ckau8"]
 
 [ext_resource type="Texture2D" uid="uid://c1hobh7alpnnn" path="res://Assets/Lighting/fireTexture.png" id="1_1gowj"]
-[ext_resource type="Script" uid="uid://dir87wqiu5awh" path="res://Scenes/fire_light.gd" id="2_scknx"]
+[ext_resource type="Script" uid="uid://dir87wqiu5awh" path="res://Scripts/fire_light.gd" id="2_scknx"]
 
 [node name="FireLight" type="PointLight2D" unique_id=478141299]
 texture = ExtResource("1_1gowj")

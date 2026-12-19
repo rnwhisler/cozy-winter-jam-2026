@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ddgfthae7a81s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ampto"]
+
+[node name="Room" type="StaticBody2D" unique_id=203496748]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=879856679]
+shape = SubResource("RectangleShape2D_ampto")
+debug_color = Color(0.6156863, 0.36078432, 1, 0.14509805)
