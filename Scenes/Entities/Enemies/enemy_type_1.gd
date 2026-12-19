@@ -7,6 +7,10 @@ func init_enemy_stats() -> void:
 	health = 5.0
 	move_speed = 100.0
 	attack_speed = 1.0;
+	
+func _process(_delta: float) -> void:
+	super._process(_delta)
+	updateAnimation()
 
 
 func handle_attack() -> bool:
@@ -25,3 +29,38 @@ func handle_attack() -> bool:
 		print(playerHit);
 		return playerHit;
 	return false;
+	
+func updateAnimation() -> void:
+	if(state == State.ATTACK):
+		return;
+	# IDLE
+	if(state == State.IDLE and facing_direction == Vector2(0, 1)):
+		if ($AnimatedSprite2D.animation != "float_back" or not $AnimatedSprite2D.is_playing()):
+			$AnimatedSprite2D.play("float_back");
+	if(state == State.IDLE and facing_direction == Vector2(0, -1)):
+		if ($AnimatedSprite2D.animation != "float" or not $AnimatedSprite2D.is_playing()):
+			$AnimatedSprite2D.play("float");
+	if(state == State.IDLE and facing_direction == Vector2(1, 0)):
+		$AnimatedSprite2D.flip_h = false;
+		if ($AnimatedSprite2D.animation != "float" or not $AnimatedSprite2D.is_playing()):
+			$AnimatedSprite2D.play("float");
+	if(state == State.IDLE and facing_direction == Vector2(-1, 0)):
+		$AnimatedSprite2D.flip_h = true;
+		if ($AnimatedSprite2D.animation != "float" or not $AnimatedSprite2D.is_playing()):
+			$AnimatedSprite2D.play("float");
+
+	#WALK
+	if(state == State.RUN and facing_direction == Vector2(0, 1)):
+		if ($AnimatedSprite2D.animation != "float_back" or not $AnimatedSprite2D.is_playing()):
+			$AnimatedSprite2D.play("float_back");
+	if(state == State.RUN and facing_direction == Vector2(0, -1)):
+		if ($AnimatedSprite2D.animation != "float" or not $AnimatedSprite2D.is_playing()):
+			$AnimatedSprite2D.play("float");
+	if(state == State.RUN and facing_direction == Vector2(1, 0)):
+		$AnimatedSprite2D.flip_h = false;
+		if ($AnimatedSprite2D.animation != "float" or not $AnimatedSprite2D.is_playing()):
+			$AnimatedSprite2D.play("float");
+	if(state == State.RUN and facing_direction == Vector2(-1, 0)):
+		$AnimatedSprite2D.flip_h = true;
+		if ($AnimatedSprite2D.animation != "float" or not $AnimatedSprite2D.is_playing()):
+			$AnimatedSprite2D.play("float");

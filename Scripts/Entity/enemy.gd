@@ -14,12 +14,15 @@ func init_enemy_stats() -> void:
 	health = 5.0
 	move_speed = 0.0
 	attack_speed = 2.0;
+	state = State.IDLE;
 	
 func despawn() -> void:
 	queue_free()
 	
 func handle_death() -> void:
 	super.handle_death()
+	$AnimatedSprite2D.play("death");
+	await $AnimatedSprite2D.animation_finished;
 	print("EnemyDying")
 	despawn()
 
@@ -28,7 +31,7 @@ func _ready() -> void:
 	super()
 
 func _process(_delta: float) -> void:
-	#super()
+	#super._process(_delta);
 	if(time_passed_since_attack >= attack_speed):
 		_attack_process(_delta);
 		time_passed_since_attack = 0;
@@ -60,6 +63,21 @@ func _physics_process(_delta: float) -> void:
 
 func move_toward_player(_delta: float) -> void:
 	var direction = (target.position - position).normalized()
+	
+	if(direction.x == 0 and direction.y == 0):
+		setState(State.IDLE);
+	else:
+		if(abs(direction.x) > abs(direction.y) and direction.x > 0):
+			facing_direction = Vector2(1, 0);
+		if(abs(direction.x) > abs(direction.y) and direction.x < 0):
+			facing_direction = Vector2(-1, 0);
+		if(abs(direction.x) < abs(direction.y) and direction.y > 0):
+			facing_direction = Vector2(0, -1);
+		if(abs(direction.x) < abs(direction.y) and direction.y < 0):
+			facing_direction = Vector2(0, 1);
+			
+		setState(State.RUN);
+		
 	position += direction * move_speed * _delta
 	
 	
