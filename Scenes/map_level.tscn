@@ -313,6 +313,9 @@ terrain_set_0/terrain_0/color = Color(0.66887313, 0.19953221, 0.07520784, 1)
 sources/0 = SubResource("TileSetAtlasSource_81dek")
 sources/1 = SubResource("TileSetAtlasSource_myt7o")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1tfqo"]
+size = Vector2(4110, 3804)
+
 [node name="map" type="Node2D" unique_id=2027545881]
 
 [node name="Player" parent="." unique_id=524698352 instance=ExtResource("1_qgb34")]
@@ -343,3 +346,22 @@ color = Color(0.099609375, 0.099609375, 0.099609375, 1)
 
 [node name="Enemy" parent="." unique_id=2009166688 instance=ExtResource("6_ymg2k")]
 position = Vector2(-759, 114)
+
+[node name="LivingRoomBounds" type="Area2D" parent="." unique_id=1402151899]
+position = Vector2(1500, 0)
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LivingRoomBounds" unique_id=1078535204]
+position = Vector2(179, 606)
+shape = SubResource("RectangleShape2D_1tfqo")
+disabled = true
+debug_color = Color(1, 1, 1, 0.25490198)
+
+[node name="KitchenRoomBounds" type="Area2D" parent="." unique_id=991778851]
+monitoring = false
+monitorable = false
+
+[node name="BedRoomBounds" type="Area2D" parent="." unique_id=840959031]
+monitoring = false
+monitorable = false

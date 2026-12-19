@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ddgfthae7a81s"]
+
+[ext_resource type="Script" uid="uid://b1bt64pv8hk35" path="res://Scenes/Mechanics/Rooms/room.gd" id="1_upbra"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ampto"]
+
+[node name="Room" type="Area2D" unique_id=336033559]
+collision_layer = 0
+script = ExtResource("1_upbra")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=879856679]
+shape = SubResource("RectangleShape2D_ampto")
+debug_color = Color(0.8666667, 0.84705883, 0.8392157, 0.4745098)
