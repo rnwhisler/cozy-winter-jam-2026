@@ -546,7 +546,7 @@ debug_color = Color(0.9950015, 0, 0.22043523, 0.41960785)
 
 [node name="AnimatedSprite2D" parent="." index="2" unique_id=277914226]
 position = Vector2(-1.9999999, 6.9999995)
-scale = Vector2(5.07, 5.07)
+scale = Vector2(5, 5)
 sprite_frames = SubResource("SpriteFrames_oe8vs")
 animation = &"idle_front"
 
@@ -575,10 +575,12 @@ debug_color = Color(0, 0.6486601, 0.1836029, 0.41960785)
 
 [node name="FireLight" parent="." index="5" unique_id=478141299 instance=ExtResource("6_yqx0t")]
 position = Vector2(0, -1.0000005)
-scale = Vector2(1.984375, 1.8671875)
-color = Color(1, 0.7587858, 0.5491707, 1)
+color = Color(1, 0.7711475, 0.5323907, 1)
 energy = 0.93
 MINENERGY = 2.0
-MAXENERGY = 3.0
+MAXENERGY = 2.5
+MINSIZE = 2.0
+MAXSIZE = 2.2
+UPPERTIME = 0.4
 
 [node name="CanvasLayer" parent="." index="6" unique_id=1298764235 instance=ExtResource("14_at1v1")]
