@@ -21,6 +21,8 @@ func despawn() -> void:
 	
 func handle_death() -> void:
 	super.handle_death()
+	$AnimatedSprite2D.play("death");
+	await $AnimatedSprite2D.animation_finished;
 	print("EnemyDying")
 	despawn()
 

@@ -31,13 +31,36 @@ func handle_attack() -> bool:
 	return false;
 	
 func updateAnimation() -> void:
-	if state == State.ATTACK:
+	if(state == State.ATTACK):
 		return;
-
-	if facing_direction.x > 0:
+	# IDLE
+	if(state == State.IDLE and facing_direction == Vector2(0, 1)):
+		if ($AnimatedSprite2D.animation != "float_back" or not $AnimatedSprite2D.is_playing()):
+			$AnimatedSprite2D.play("float_back");
+	if(state == State.IDLE and facing_direction == Vector2(0, -1)):
+		if ($AnimatedSprite2D.animation != "float" or not $AnimatedSprite2D.is_playing()):
+			$AnimatedSprite2D.play("float");
+	if(state == State.IDLE and facing_direction == Vector2(1, 0)):
 		$AnimatedSprite2D.flip_h = false;
-	elif facing_direction.x < 0:
+		if ($AnimatedSprite2D.animation != "float" or not $AnimatedSprite2D.is_playing()):
+			$AnimatedSprite2D.play("float");
+	if(state == State.IDLE and facing_direction == Vector2(-1, 0)):
 		$AnimatedSprite2D.flip_h = true;
+		if ($AnimatedSprite2D.animation != "float" or not $AnimatedSprite2D.is_playing()):
+			$AnimatedSprite2D.play("float");
 
-	if not $AnimatedSprite2D.is_playing() or $AnimatedSprite2D.animation != "float":
-		$AnimatedSprite2D.play("float");
+	#WALK
+	if(state == State.RUN and facing_direction == Vector2(0, 1)):
+		if ($AnimatedSprite2D.animation != "float_back" or not $AnimatedSprite2D.is_playing()):
+			$AnimatedSprite2D.play("float_back");
+	if(state == State.RUN and facing_direction == Vector2(0, -1)):
+		if ($AnimatedSprite2D.animation != "float" or not $AnimatedSprite2D.is_playing()):
+			$AnimatedSprite2D.play("float");
+	if(state == State.RUN and facing_direction == Vector2(1, 0)):
+		$AnimatedSprite2D.flip_h = false;
+		if ($AnimatedSprite2D.animation != "float" or not $AnimatedSprite2D.is_playing()):
+			$AnimatedSprite2D.play("float");
+	if(state == State.RUN and facing_direction == Vector2(-1, 0)):
+		$AnimatedSprite2D.flip_h = true;
+		if ($AnimatedSprite2D.animation != "float" or not $AnimatedSprite2D.is_playing()):
+			$AnimatedSprite2D.play("float");

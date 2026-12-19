@@ -11,6 +11,7 @@ func _ready() -> void:
 func attack(radians : float) -> bool:
 	rotation = radians
 	#show();
+	
 	var enemiesHit : Array = get_overlapping_areas();
 	var enemyHit : bool = enemiesHit.size() != 0;
 	for a in enemiesHit:
