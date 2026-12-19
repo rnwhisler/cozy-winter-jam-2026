@@ -10,22 +10,28 @@ var living_room: Room
 var kitchen_room: Room
 var bed_room: Room
 
-func _init() -> void:
-	pass
-
-
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	create_room_objectives(tutorial_room)
+	
+	tutorial_room = Room.new(tutorial_room_objectives)
+	tutorial_room.room_cleared.connect(on_room_cleared)
+	
+	living_room = Room.new(living_room_objectives)
+	living_room.update_size($LivingRoomBounds/CollisionShape2D.shape.size)
+	living_room.position = $LivingRoomBounds.position
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
 
+
 func create_room_objectives(room: Room) -> void:
-	var objective: Objective
-	
 	if room == tutorial_room:
-		pass
-		#objective = Objective("Light the Campfire", "The campfire dwindles over time. Kindle it to restore its brilliance!", 1, 0).new()
+		var new_objective: Objective = Objective.new("Light the Campfire", "The campfire dwindles over time. Kindle it to restore its brilliance!", 1, 0)
+		tutorial_room_objectives.append(new_objective)
+		%CampFireTutorial.fire_stoked.connect(new_objective.increment_progress)
+
+
+func on_room_cleared() -> void:
+	print("tutorial room cleared")
