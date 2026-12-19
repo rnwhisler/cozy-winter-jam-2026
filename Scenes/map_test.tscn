@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://doedgr724gyrm" path="res://Scenes/Entities/Enemies/enemy_type_2.tscn" id="5_sd7ih"]
 [ext_resource type="PackedScene" uid="uid://bo6qtnl7ckau8" path="res://Scenes/FireLight.tscn" id="6_cwawp"]
 [ext_resource type="Texture2D" uid="uid://cbfm5scrxtojp" path="res://Assets/Buildings/Walls/placeholder/paw.png" id="7_30bsq"]
+[ext_resource type="PackedScene" uid="uid://d111i0lanp0tl" path="res://Scenes/Entities/CampFire.tscn" id="8_2b8qb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c3hkc"]
 texture = ExtResource("7_30bsq")
@@ -296,3 +297,8 @@ tile_set = SubResource("TileSet_87bkm")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1486393617]
 color = Color(0.20898438, 0.20898438, 0.20898438, 1)
+
+[node name="CampFire" parent="." unique_id=688678130 instance=ExtResource("8_2b8qb")]
+position = Vector2(731, -300)
+rateOfDecay = 0.5
+graceTime = 2.0

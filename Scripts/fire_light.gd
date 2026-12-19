@@ -13,6 +13,12 @@ var timePassed : float = 0;
 @export var LOWERTIME : float = .3;
 @export var UPPERTIME : float = .5;
 
+var originalMINENERGY : float = MINENERGY;
+var originalMAXENERGY : float = MAXENERGY;
+
+var originalMINSIZE : float = MINSIZE;
+var originalMAXSIZE : float = MAXSIZE;
+
 var currentRandTime : float = rng.randf_range(LOWERTIME, UPPERTIME);
 
 
@@ -24,7 +30,11 @@ var currentRandTime : float = rng.randf_range(LOWERTIME, UPPERTIME);
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	originalMINENERGY = MINENERGY;
+	originalMAXENERGY  = MAXENERGY;
+
+	originalMINSIZE  = MINSIZE;
+	originalMAXSIZE  = MAXSIZE;
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -38,6 +48,29 @@ func _process(delta: float) -> void:
 		timePassed = 0;
 		currentRandTime = rng.randf_range(LOWERTIME, UPPERTIME);
 		
+
+func reset() -> void:
+	MINENERGY = originalMINENERGY;
+	MAXENERGY = originalMAXENERGY;
+
+	MINSIZE = originalMINSIZE;
+	MAXSIZE = originalMAXSIZE;
+	
+func apply_decay(delta : float, rate : float) -> void:
+	var decayFactor = exp(-rate * delta);
+
+	MINENERGY *= decayFactor;
+	MAXENERGY *= decayFactor;
+
+	MINSIZE *= decayFactor;
+	MAXSIZE *= decayFactor;
 	
 	
-	
+func reverse_decay(delta : float, rate : float) -> void:
+	var decayFactor = exp(rate * delta);
+
+	MINENERGY *= decayFactor;
+	MAXENERGY *= decayFactor;
+
+	MINSIZE *= decayFactor;
+	MAXSIZE *= decayFactor;
