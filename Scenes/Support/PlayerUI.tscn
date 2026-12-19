@@ -25,11 +25,12 @@ layout_mode = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="Items" unique_id=919352083]
 custom_minimum_size = Vector2(300, 100)
+custom_maximum_size = Vector2(300, 100)
 layout_mode = 2
 
 [node name="Healthbar_Back" type="ColorRect" parent="Items/PanelContainer" unique_id=1251439509]
 layout_mode = 2
-color = Color(0.21960784, 0.16470589, 0, 1)
+color = Color(0.10980392, 0.09019608, 0, 0.7921569)
 
 [node name="Healthbar_Front" type="ColorRect" parent="Items/PanelContainer" unique_id=1844434250]
 unique_name_in_owner = true
@@ -42,7 +43,9 @@ z_index = 1
 layout_mode = 2
 theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.35686275)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.4117647)
 theme_override_font_sizes/normal_font_size = 40
 bbcode_enabled = true
 text = "Health"
+horizontal_alignment = 1
+vertical_alignment = 1

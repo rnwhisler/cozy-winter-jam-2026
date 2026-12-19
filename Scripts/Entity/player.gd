@@ -17,20 +17,22 @@ func init_player_stats() -> void:
 	state = State.IDLE
 	
 func init_ui() -> void:
+	_setHealth(MAXHEALTH);
 	update_ui_max_health()
 	update_ui()
 
 func _ready() -> void:
 	super()
-	_setHealth(MAXHEALTH);
 	init_ui()
 
 	
 func respawn() -> void:
 	var respawnManager = $RespawnManager;
 	var respawnPosition = respawnManager.currentRespawn;
-	init_player_stats();
 	position = respawnPosition;
+	init_player_stats();
+	init_ui()
+	
 	
 func handle_death() -> void:
 	super.handle_death();
@@ -147,10 +149,13 @@ func handle_movement() -> void:
 
 func _setHealth(amount : float) -> void:
 	super(amount)
+	print("Health: ", health)
 	update_ui()
+
 
 func update_ui_max_health() -> void:
 	hud.set_max_health(MAXHEALTH)
+	update_ui()
 
 
 func update_ui() -> void:

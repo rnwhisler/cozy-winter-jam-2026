@@ -13,4 +13,6 @@ func set_max_health(new_health: float) -> void:
 
 func update_health(new_health: float):
 	label.text = "%d / %d" % [new_health, max_health]
-	healthbar.size.x = ($Items/PanelContainer.size.x) * new_health/max_health
+	var max_size = $Items/PanelContainer.size.x
+	if max_health != 0:
+		healthbar.size.x = max_size * new_health / max_health
