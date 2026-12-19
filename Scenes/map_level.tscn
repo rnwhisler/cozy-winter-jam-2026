@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://bo6qtnl7ckau8" path="res://Scenes/FireLight.tscn" id="5_ymg2k"]
 [ext_resource type="Texture2D" uid="uid://cacerknyg73wl" path="res://Assets/Buildings/Walls/placeholder/stone floor.png" id="6_0oiyk"]
 [ext_resource type="PackedScene" uid="uid://dvgi6pud1wlbb" path="res://Scenes/Entities/enemy.tscn" id="6_ymg2k"]
+[ext_resource type="Texture2D" uid="uid://dpb758hc13w4a" path="res://Assets/Buildings/Walls/placeholder/wall corner.png" id="7_g36md"]
+[ext_resource type="Texture2D" uid="uid://c0b7elat6ygrm" path="res://Assets/Buildings/Walls/placeholder/wall.png" id="8_1tfqo"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_n3hw2"]
 texture = ExtResource("4_vct1k")
@@ -254,6 +256,14 @@ texture = ExtResource("6_0oiyk")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_d0f20"]
+texture = ExtResource("7_g36md")
+texture_region_size = Vector2i(64, 64)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1tfqo"]
+texture = ExtResource("8_1tfqo")
+texture_region_size = Vector2i(64, 64)
+
 [sub_resource type="TileSet" id="TileSet_0oiyk"]
 tile_size = Vector2i(64, 64)
 physics_layer_0/collision_layer = 1
@@ -264,6 +274,8 @@ terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
 sources/0 = SubResource("TileSetAtlasSource_n3hw2")
 sources/1 = SubResource("TileSetAtlasSource_pihj4")
 sources/2 = SubResource("TileSetAtlasSource_0oiyk")
+sources/3 = SubResource("TileSetAtlasSource_d0f20")
+sources/4 = SubResource("TileSetAtlasSource_1tfqo")
 
 [node name="map" type="Node2D" unique_id=2027545881]
 
