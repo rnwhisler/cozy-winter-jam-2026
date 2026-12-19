@@ -1,13 +1,16 @@
 class_name PlayerUI
 extends CanvasLayer
 
-@onready var label: RichTextLabel = %RichTextLabel
+var max_health: float
+@onready var label: RichTextLabel = %HealthText
+@onready var healthbar: ColorRect = %Healthbar_Front
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	label.bbcode_enabled = true
+
+func set_max_health(new_health: float) -> void:
+	max_health = new_health
+	print("set max health")
 
 
 func update_health(new_health: float):
-	label.text = "Health: [color=green]%f[/color]" % new_health
-	print("updating health")
+	label.text = "%d / %d" % [new_health, max_health]
+	healthbar.size.x = ($Items/PanelContainer.size.x) * new_health/max_health

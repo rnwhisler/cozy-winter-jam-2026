@@ -17,6 +17,7 @@ func init_player_stats() -> void:
 	state = State.IDLE
 	
 func init_ui() -> void:
+	update_ui_max_health()
 	update_ui()
 
 func _ready() -> void:
@@ -136,6 +137,10 @@ func handle_movement() -> void:
 func _setHealth(amount : float) -> void:
 	super(amount)
 	update_ui()
+
+func update_ui_max_health() -> void:
+	hud.set_max_health(MAXHEALTH)
+
 
 func update_ui() -> void:
 	print("updating ui")

@@ -5,11 +5,44 @@
 [node name="CanvasLayer" type="CanvasLayer" unique_id=1298764235]
 script = ExtResource("1_o2hxf")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1969501841]
+[node name="Items" type="VBoxContainer" parent="." unique_id=1480496994]
+custom_minimum_size = Vector2(300, 300)
+offset_left = 50.0
+offset_top = 200.0
+offset_right = 350.0
+offset_bottom = 500.0
+
+[node name="Objectives" type="VBoxContainer" parent="Items" unique_id=1012112096]
+layout_mode = 2
+
+[node name="Objective1" type="VBoxContainer" parent="Items/Objectives" unique_id=2083696900]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+
+[node name="Objective2" type="VBoxContainer" parent="Items/Objectives" unique_id=1725765011]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Items" unique_id=919352083]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+
+[node name="Healthbar_Back" type="ColorRect" parent="Items/PanelContainer" unique_id=1251439509]
+layout_mode = 2
+color = Color(0.21960784, 0.16470589, 0, 1)
+
+[node name="Healthbar_Front" type="ColorRect" parent="Items/PanelContainer" unique_id=1844434250]
 unique_name_in_owner = true
-offset_left = 4.0
-offset_top = 11.0
-offset_right = 135.0
-offset_bottom = 51.0
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+
+[node name="HealthText" type="RichTextLabel" parent="Items/PanelContainer" unique_id=1969501841]
+unique_name_in_owner = true
+z_index = 1
+layout_mode = 2
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.35686275)
+theme_override_font_sizes/normal_font_size = 40
 bbcode_enabled = true
-text = "Health: "
+text = "Health"
