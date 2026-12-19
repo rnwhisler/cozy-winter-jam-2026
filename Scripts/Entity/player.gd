@@ -34,8 +34,15 @@ func respawn() -> void:
 	
 func handle_death() -> void:
 	super.handle_death();
-	print("Player Dying")
+	$AnimatedSprite2D.play("death");
+	await $AnimatedSprite2D.animation_finished;
+	
+	$Camera2D/ColorRect/AnimationPlayer.play("fade");
+	await get_tree().create_timer(2).timeout
+	print("Player Dying");
 	respawn();
+	
+	$Camera2D/ColorRect/AnimationPlayer.play_backwards("fade");
 	
 func handle_attack() -> bool:
 	if(state == State.ATTACK):
@@ -71,12 +78,16 @@ func handle_attack() -> bool:
 		
 
 func _attack_process(_delta: float) -> void:
+	if(state == State.DEATH):
+		return;
 	super._attack_process(_delta)
 	#print("Attack process")
 	handle_attack();
 
 func _physics_process(_delta: float) -> void:
 	#print("Physics Process");
+	if(state == State.DEATH):
+		return;
 	handle_movement()
 	super(_delta)
 

@@ -1,7 +1,7 @@
 class_name Entity
 extends CharacterBody2D
 
-signal death()
+signal death(entity : Entity)
 signal healthChanged(newHealth : float)
 signal damageTaken(damage : float)
 
@@ -11,7 +11,8 @@ var facing_direction : Vector2 = Vector2(0.0, 0.0);
 enum State{
 	IDLE,
 	RUN,
-	ATTACK
+	ATTACK,
+	DEATH
 }
 
 @export var MAXHEALTH : float = 1.0;
@@ -44,6 +45,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
+	if(state == State.DEATH):
+		return;
 	_attack_process(_delta)
 	
 func _setHealth(amount : float) -> void:
@@ -53,6 +56,8 @@ func _setHealth(amount : float) -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if(state == State.DEATH):
+		return;
 	move_and_slide()
 	
 func _attack_process(delta : float) -> void:
@@ -60,6 +65,8 @@ func _attack_process(delta : float) -> void:
 
 
 func take_damage(amount: float) -> void:
+	if(state == State.DEATH):
+		return;
 	print("Taking damage")
 	_setHealth(health - amount);
 	damageTaken.emit(amount);
@@ -69,4 +76,5 @@ func take_damage(amount: float) -> void:
 
 func handle_death() -> void:
 	print("I DIED")
-	death.emit()
+	setState(State.DEATH)
+	death.emit(self)
