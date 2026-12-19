@@ -1,3 +1,4 @@
+class_name Room
 extends Area2D
 
 signal room_cleared()
@@ -15,6 +16,7 @@ func _init(list: Array[Objective]) -> void:
 	
 	for objective in list:
 		objectives.append(objective)
+		objective_count += 1
 		objective.GoalReached.connect(objective_complete)
 	
 
