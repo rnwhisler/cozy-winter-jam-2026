@@ -34,4 +34,7 @@ func set_progress(_progress: int) -> void:
 		progress = _progress
 	
 	if progress >= goal:
-		goal_reached.emit()
+		goal_reached.emit(goal)
+
+func increment_progress(increment: int = 1) -> void:
+	set_progress(progress + increment)

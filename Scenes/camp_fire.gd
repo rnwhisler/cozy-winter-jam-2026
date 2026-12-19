@@ -1,5 +1,6 @@
 extends Enemy
 
+signal fire_stoked()
 
 const SPEED = 0
 const JUMP_VELOCITY = -400.0
@@ -35,3 +36,4 @@ func decay(_delta : float):
 func take_damage(amount: float) -> void:
 	timePassed = graceTime;
 	$FireLight.reset()
+	fire_stoked.emit()

@@ -371,7 +371,8 @@ monitorable = false
 monitoring = false
 monitorable = false
 
-[node name="CampFire" parent="." unique_id=899130088 instance=ExtResource("11_r3xot")]
+[node name="CampFireTutorial" parent="." unique_id=899130088 instance=ExtResource("11_r3xot")]
+unique_name_in_owner = true
 position = Vector2(-434, 7952)
 rateOfDecay = 0.1
 graceTime = 100.0

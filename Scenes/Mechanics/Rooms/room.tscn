@@ -6,6 +6,7 @@
 
 [node name="Room" type="Area2D" unique_id=336033559]
 collision_layer = 0
+monitorable = false
 script = ExtResource("1_upbra")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=879856679]

@@ -8,13 +8,11 @@ func _ready():
 	#$RespawnPoint.onEntered.connect(respawnPointEntered);
 
 	respawnPoints = get_tree().get_nodes_in_group("PlayerRespawn")
-	var startRespawn : Node2D;
 	if respawnPoints.size() >= 1:
 		for element in respawnPoints:
 			if(element.respawnID.to_lower() == "start"):
-				startRespawn = element;
-		startRespawn.onEntered.connect(respawnPointEntered)
-
+				currentRespawn = element.position;
+			element.onEntered.connect(respawnPointEntered)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
