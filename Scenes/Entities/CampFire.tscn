@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://d111i0lanp0tl"]
+
+[ext_resource type="PackedScene" uid="uid://dvgi6pud1wlbb" path="res://Scenes/Entities/enemy.tscn" id="1_fh124"]
+[ext_resource type="Texture2D" uid="uid://oriixvsqofxu" path="res://Assets/Buildings/Walls/placeholder/campfire-Sheet.png" id="2_m3kbo"]
+[ext_resource type="Script" uid="uid://cmtinvlc7ul7h" path="res://Scenes/camp_fire.gd" id="2_r64yv"]
+[ext_resource type="PackedScene" uid="uid://bo6qtnl7ckau8" path="res://Scenes/FireLight.tscn" id="3_5ix5u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ix5u"]
+atlas = ExtResource("2_m3kbo")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r64yv"]
+atlas = ExtResource("2_m3kbo")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y6mg0"]
+atlas = ExtResource("2_m3kbo")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_44ykf"]
+atlas = ExtResource("2_m3kbo")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1vqv2"]
+atlas = ExtResource("2_m3kbo")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_m3kbo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ix5u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r64yv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y6mg0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_44ykf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1vqv2")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="CampFire" unique_id=524698352 instance=ExtResource("1_fh124")]
+script = ExtResource("2_r64yv")
+rateOfDecay = 0.2
+graceTime = 0.0
+
+[node name="AnimatedSprite2D" parent="." index="2" unique_id=277914226]
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_m3kbo")
+
+[node name="FireLight" parent="." index="4" unique_id=478141299 instance=ExtResource("3_5ix5u")]
+color = Color(1, 0.6229602, 0.37729913, 1)
+MINSIZE = 3.0
+MAXSIZE = 3.2

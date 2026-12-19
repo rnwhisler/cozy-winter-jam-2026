@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bbdygum6a7o0"]
+
+[ext_resource type="Script" uid="uid://cq5vuom5wl3h2" path="res://Scripts/Entity/enemy.gd" id="1_n0jt5"]
+
+[node name="CampFire" type="CharacterBody2D" unique_id=2073231361]
+script = ExtResource("1_n0jt5")
+metadata/_custom_type_script = "uid://cq5vuom5wl3h2"
