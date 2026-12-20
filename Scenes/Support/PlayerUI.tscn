@@ -15,11 +15,11 @@ offset_bottom = 500.0
 [node name="Objectives" type="VBoxContainer" parent="Items" unique_id=1012112096]
 layout_mode = 2
 
-[node name="Objective1" type="VBoxContainer" parent="Items/Objectives" unique_id=2083696900]
+[node name="Objective1" type="HBoxContainer" parent="Items/Objectives" unique_id=1193127775]
 custom_minimum_size = Vector2(300, 100)
 layout_mode = 2
 
-[node name="Objective2" type="VBoxContainer" parent="Items/Objectives" unique_id=1725765011]
+[node name="Objective2" type="HBoxContainer" parent="Items/Objectives" unique_id=904706072]
 custom_minimum_size = Vector2(300, 100)
 layout_mode = 2
 
