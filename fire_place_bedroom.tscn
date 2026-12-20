@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://blp7rth3ir1sc"]
+
+[ext_resource type="PackedScene" uid="uid://dvgi6pud1wlbb" path="res://Scenes/Entities/enemy.tscn" id="1_fq5u6"]
+[ext_resource type="Script" uid="uid://cj70iem8hljib" path="res://fire_place_bedroom.gd" id="2_qea1o"]
+[ext_resource type="Texture2D" uid="uid://c8ldeoy1wh3ix" path="res://Assets/Buildings/Walls/placeholder/fireplace.png" id="3_h6oox"]
+[ext_resource type="Texture2D" uid="uid://oriixvsqofxu" path="res://Assets/Buildings/Walls/placeholder/campfire-Sheet.png" id="4_dxka8"]
+[ext_resource type="PackedScene" uid="uid://bo6qtnl7ckau8" path="res://Scenes/FireLight.tscn" id="5_uigob"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3bj0u"]
+atlas = ExtResource("3_h6oox")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_o81ml"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3bj0u")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ce2wa"]
+atlas = ExtResource("4_dxka8")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6vmst"]
+atlas = ExtResource("4_dxka8")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_al86h"]
+atlas = ExtResource("4_dxka8")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ty144"]
+atlas = ExtResource("4_dxka8")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_af8id"]
+atlas = ExtResource("4_dxka8")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_d4n3x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ce2wa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6vmst")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_al86h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ty144")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_af8id")
+}],
+"loop": 1,
+"name": &"Fire",
+"speed": 5.0
+}]
+
+[node name="FirePlace" unique_id=524698352 instance=ExtResource("1_fq5u6")]
+script = ExtResource("2_qea1o")
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." index="0" unique_id=701757855]
+position = Vector2(6.3, -60.68)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_o81ml")
+
+[node name="AnimatedSprite2D" parent="." index="3" unique_id=277914226]
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_d4n3x")
+animation = &"Fire"
+
+[node name="FireLight" parent="." index="5" unique_id=478141299 instance=ExtResource("5_uigob")]
+color = Color(1, 0.6229602, 0.37729913, 1)
+MINSIZE = 8.82
+MAXSIZE = 9.74
