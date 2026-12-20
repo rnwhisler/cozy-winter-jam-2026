@@ -328,8 +328,29 @@ sources/1 = SubResource("TileSetAtlasSource_myt7o")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1tfqo"]
 size = Vector2(4834, 3838)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wqc1f"]
+size = Vector2(25, 35)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qd2nv"]
+size = Vector2(25, 35)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oa6qt"]
-size = Vector2(52.79999, 48.499977)
+size = Vector2(52.7, 48.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_otb2c"]
+size = Vector2(25, 35)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2lkng"]
+size = Vector2(30, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_en6on"]
+size = Vector2(30, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3hvkm"]
+size = Vector2(55, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1swdb"]
+size = Vector2(25, 45)
 
 [node name="map" type="Node2D" unique_id=2027545881]
 script = ExtResource("1_loyiu")
@@ -450,7 +471,7 @@ scale = Vector2(5, 5)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Table" unique_id=316991873]
 position = Vector2(-84.2, -148.7)
 scale = Vector2(0.9999998, 0.9999998)
-shape = SubResource("RectangleShape2D_oa6qt")
+shape = SubResource("RectangleShape2D_wqc1f")
 
 [node name="Sprite2D" type="Sprite2D" parent="Table" unique_id=1033730840]
 position = Vector2(-83.99999, -149.6)
@@ -464,7 +485,7 @@ scale = Vector2(5, 5)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Table2" unique_id=836514071]
 position = Vector2(-84.2, -148.7)
 scale = Vector2(0.9999998, 0.9999998)
-shape = SubResource("RectangleShape2D_oa6qt")
+shape = SubResource("RectangleShape2D_qd2nv")
 
 [node name="Sprite2D" type="Sprite2D" parent="Table2" unique_id=1560263139]
 position = Vector2(-83.99999, -149.6)
@@ -493,7 +514,7 @@ scale = Vector2(5, 5)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Table4" unique_id=2051889787]
 position = Vector2(-85.099976, -148.70001)
 scale = Vector2(0.99999976, 0.99999976)
-shape = SubResource("RectangleShape2D_oa6qt")
+shape = SubResource("RectangleShape2D_otb2c")
 
 [node name="Sprite2D" type="Sprite2D" parent="Table4" unique_id=1891453297]
 position = Vector2(-84.800026, -146.59998)
@@ -507,7 +528,7 @@ scale = Vector2(5, 5)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Table5" unique_id=1430718696]
 position = Vector2(-84.2, -148.7)
 scale = Vector2(0.9999998, 0.9999998)
-shape = SubResource("RectangleShape2D_oa6qt")
+shape = SubResource("RectangleShape2D_2lkng")
 
 [node name="Sprite2D" type="Sprite2D" parent="Table5" unique_id=1943367239]
 position = Vector2(-81.19999, -146.39996)
@@ -521,7 +542,7 @@ scale = Vector2(5, 5)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Table6" unique_id=1308705896]
 position = Vector2(-84.2, -148.7)
 scale = Vector2(0.9999998, 0.9999998)
-shape = SubResource("RectangleShape2D_oa6qt")
+shape = SubResource("RectangleShape2D_en6on")
 
 [node name="Sprite2D" type="Sprite2D" parent="Table6" unique_id=1686372035]
 position = Vector2(-81.19999, -146.39996)
@@ -535,7 +556,7 @@ scale = Vector2(5, 5)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Table7" unique_id=1560859520]
 position = Vector2(29.800018, -49.899933)
 scale = Vector2(0.99999976, 0.99999976)
-shape = SubResource("RectangleShape2D_oa6qt")
+shape = SubResource("RectangleShape2D_3hvkm")
 
 [node name="Sprite2D" type="Sprite2D" parent="Table7" unique_id=916112427]
 position = Vector2(31.600006, -54.60002)
@@ -549,7 +570,7 @@ scale = Vector2(5, 5)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Table8" unique_id=789659769]
 position = Vector2(-77.20001, -149.34996)
 scale = Vector2(0.99999976, 0.99999976)
-shape = SubResource("RectangleShape2D_oa6qt")
+shape = SubResource("RectangleShape2D_1swdb")
 
 [node name="Sprite2D" type="Sprite2D" parent="Table8" unique_id=670967228]
 position = Vector2(-77.99999, -152.20001)
