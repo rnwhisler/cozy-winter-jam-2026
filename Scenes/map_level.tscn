@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://ct1ewuwacm2gn" path="res://Scenes/Entities/Enemies/enemy_type_1.tscn" id="13_0cbwj"]
 [ext_resource type="PackedScene" uid="uid://c6ywr577o1qj4" path="res://Scenes/Entities/boss.tscn" id="14_2nnwm"]
 [ext_resource type="PackedScene" uid="uid://doedgr724gyrm" path="res://Scenes/Entities/Enemies/enemy_type_2.tscn" id="15_yuhd1"]
+[ext_resource type="PackedScene" uid="uid://bkqncjofa38hk" path="res://Scenes/Mechanics/Objectives/stove_objective.tscn" id="16_7n13p"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_n3hw2"]
 texture = ExtResource("4_vct1k")
@@ -336,7 +337,7 @@ order = 0
 respawnID = "Start"
 
 [node name="RespawnPoint2" parent="Player/RespawnManager" unique_id=215218968 instance=ExtResource("3_vct1k")]
-position = Vector2(4942, 325)
+position = Vector2(4734, 2135)
 order = 1
 
 [node name="RespawnPoint3" parent="Player/RespawnManager" unique_id=112365667 instance=ExtResource("3_vct1k")]
@@ -412,21 +413,26 @@ MAXHEALTH = 5.0
 position = Vector2(6987, 4583)
 
 [node name="Enemy_Type_2" parent="." unique_id=1824698427 instance=ExtResource("15_yuhd1")]
-position = Vector2(5098, 946)
+position = Vector2(6440, 2046)
 MAXHEALTH = 3.0
 
 [node name="Enemy_Type_3" parent="." unique_id=9785401 instance=ExtResource("15_yuhd1")]
-position = Vector2(5980, 1700)
+position = Vector2(6394, 1518)
 MAXHEALTH = 3.0
 
 [node name="Enemy_Type_4" parent="." unique_id=2047548250 instance=ExtResource("15_yuhd1")]
-position = Vector2(6588, 1106)
+position = Vector2(6071, 1144)
 MAXHEALTH = 3.0
 
 [node name="Enemy_Type_5" parent="." unique_id=1881371727 instance=ExtResource("15_yuhd1")]
-position = Vector2(4843, 2032)
+position = Vector2(5062, 411)
 MAXHEALTH = 3.0
 
 [node name="Enemy_Type_6" parent="." unique_id=2028086728 instance=ExtResource("15_yuhd1")]
-position = Vector2(6106, 644)
+position = Vector2(5706, 785)
 MAXHEALTH = 3.0
+
+[node name="Stove" parent="." unique_id=189714541 instance=ExtResource("16_7n13p")]
+position = Vector2(6839, 68)
+rateOfDecay = 1.0
+graceTime = 100000.0
