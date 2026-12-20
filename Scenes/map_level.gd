@@ -39,6 +39,8 @@ func on_room_cleared(room: Room) -> void:
 			await dialoguePlayer.playMsg("I need to go do my job and light the hearth");
 			$Player/Camera2D/ColorRect/AnimationPlayer.play("fade");
 			await get_tree().create_timer(2).timeout
+			await dialoguePlayer.playerDone();
+			$Player/FireLight.show();
 			print("Player Dying");
 			$Player.respawn();
 			$Player/Camera2D/ColorRect/AnimationPlayer.play_backwards("fade");
@@ -47,6 +49,7 @@ func on_room_cleared(room: Room) -> void:
 	print("tutorial room cleared")
 
 func beginningSequence() -> void:
+	$Player/FireLight.hide();
 	var dialoguePlayer = $Player/CanvasLayer2/DialoguePlayer
 	await dialoguePlayer.playMsg("Text about camping");
 	await dialoguePlayer.playMsg("Oh no the campfire is dimming :(.")
