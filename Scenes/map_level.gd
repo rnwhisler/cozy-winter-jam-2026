@@ -45,8 +45,16 @@ func on_room_cleared(room: Room) -> void:
 			print("Player Dying");
 			$Player.respawn();
 			$Player/Camera2D/ColorRect/AnimationPlayer.play_backwards("fade");
-
-	
+			
+			await dialoguePlayer.playMsg("Wow, this is a big house.");
+			await dialoguePlayer.playMsg("I feel an evil in this house there must be shadows nearby.");
+			await dialoguePlayer.playMsg("They should be no problem for my match.")
+			await dialoguePlayer.playerDone();
+			
+	if(room == living_room):
+		await dialoguePlayer.playMsg("This room is lit but there is more work to be done.");
+		await dialoguePlayer.playMsg("On to the next room.")
+			
 	print("tutorial room cleared")
 
 func beginningSequence() -> void:

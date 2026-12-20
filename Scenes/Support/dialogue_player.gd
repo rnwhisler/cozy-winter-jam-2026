@@ -28,4 +28,7 @@ func playMsg(text: String) -> bool:
 	for c in text:
 		%RichTextLabel.text += c;
 		await get_tree().create_timer(1.0 / charsPerSec).timeout;
+	
+	await get_tree().create_timer(1.0).timeout;
+
 	return true

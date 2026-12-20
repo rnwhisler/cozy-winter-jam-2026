@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://c6ywr577o1qj4"]
+
+[ext_resource type="PackedScene" uid="uid://dvgi6pud1wlbb" path="res://Scenes/Entities/enemy.tscn" id="1_mry3t"]
+[ext_resource type="Texture2D" uid="uid://iin05flavbgt" path="res://Assets/Entities/Enemies/krampus intro-Sheet.png" id="2_mci1o"]
+[ext_resource type="Texture2D" uid="uid://xovianl75qm1" path="res://Assets/Entities/Enemies/krampus ranged  attack-Sheet.png" id="3_gbfcn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8qf24"]
+atlas = ExtResource("2_mci1o")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_88chn"]
+atlas = ExtResource("2_mci1o")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e30ix"]
+atlas = ExtResource("2_mci1o")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vci0c"]
+atlas = ExtResource("2_mci1o")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b7m6a"]
+atlas = ExtResource("3_gbfcn")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_06ur4"]
+atlas = ExtResource("3_gbfcn")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yxkga"]
+atlas = ExtResource("3_gbfcn")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4u8fg"]
+atlas = ExtResource("3_gbfcn")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mawnr"]
+atlas = ExtResource("3_gbfcn")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_naqk0"]
+atlas = ExtResource("3_gbfcn")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u6nay"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8qf24")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_88chn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e30ix")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vci0c")
+}],
+"loop": 1,
+"name": &"intro",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b7m6a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_06ur4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yxkga")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4u8fg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mawnr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_naqk0")
+}],
+"loop": 1,
+"name": &"ranged_attack",
+"speed": 5.0
+}]
+
+[node name="Enemy" unique_id=524698352 instance=ExtResource("1_mry3t")]
+
+[node name="AnimatedSprite2D" parent="." index="2" unique_id=277914226]
+sprite_frames = SubResource("SpriteFrames_u6nay")
+animation = &"ranged_attack"

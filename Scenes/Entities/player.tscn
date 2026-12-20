@@ -590,3 +590,4 @@ unique_name_in_owner = true
 [node name="CanvasLayer2" type="CanvasLayer" parent="." index="7" unique_id=412446737]
 
 [node name="DialoguePlayer" parent="CanvasLayer2" index="0" unique_id=1873131384 instance=ExtResource("13_43gew")]
+charsPerSec = 10
