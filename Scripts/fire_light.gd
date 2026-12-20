@@ -59,18 +59,18 @@ func reset() -> void:
 func apply_decay(delta : float, rate : float) -> void:
 	var decayFactor = exp(-rate * delta);
 
-	MINENERGY *= decayFactor;
-	MAXENERGY *= decayFactor;
+	MINENERGY = clamp(MINENERGY * decayFactor, originalMINENERGY * 0.01, originalMINENERGY);
+	MAXENERGY = clamp(MAXENERGY * decayFactor, originalMAXENERGY * 0.01, originalMAXENERGY);
 
-	MINSIZE *= decayFactor;
-	MAXSIZE *= decayFactor;
+	MINSIZE = clamp(MINSIZE * decayFactor, originalMINSIZE * 0.01, originalMINSIZE);
+	MAXSIZE = clamp(MAXSIZE * decayFactor, originalMAXSIZE * 0.01, originalMAXSIZE);
 	
 	
 func reverse_decay(delta : float, rate : float) -> void:
 	var decayFactor = exp(rate * delta);
 
-	MINENERGY *= decayFactor;
-	MAXENERGY *= decayFactor;
+	MINENERGY = clamp(MINENERGY * decayFactor, originalMINENERGY * 0.01, originalMINENERGY);
+	MAXENERGY = clamp(MAXENERGY * decayFactor, originalMAXENERGY * 0.01, originalMAXENERGY);
 
-	MINSIZE *= decayFactor;
-	MAXSIZE *= decayFactor;
+	MINSIZE = clamp(MINSIZE * decayFactor, originalMINSIZE * 0.01, originalMINSIZE);
+	MAXSIZE = clamp(MAXSIZE * decayFactor, originalMAXSIZE * 0.01, originalMAXSIZE);
