@@ -34,9 +34,10 @@ func create_room_objectives(room: Room) -> void:
 func on_room_cleared(room: Room) -> void:
 	var dialoguePlayer = $Player/CanvasLayer2/DialoguePlayer
 	if(room == tutorial_room):
-			await dialoguePlayer.playMsg("Oh there is a house over there.");
-			await dialoguePlayer.playMsg("I wonder why there is a house all the way out here");
-			await dialoguePlayer.playMsg("I need to go do my job and light the hearth");
+			await dialoguePlayer.playMsg("'Twas spotted in the distance...");
+			await dialoguePlayer.playMsg("A darkness shrouded house...");
+			await dialoguePlayer.playMsg("And it's hearth isn't stirring....");
+			await dialoguePlayer.playMsg("That's a job for this mouse!");
 			$Player/Camera2D/ColorRect/AnimationPlayer.play("fade");
 			await get_tree().create_timer(2).timeout
 			await dialoguePlayer.playerDone();
@@ -51,8 +52,8 @@ func on_room_cleared(room: Room) -> void:
 func beginningSequence() -> void:
 	$Player/FireLight.hide();
 	var dialoguePlayer = $Player/CanvasLayer2/DialoguePlayer
-	await dialoguePlayer.playMsg("Text about camping");
-	await dialoguePlayer.playMsg("Oh no the campfire is dimming :(.")
+	await dialoguePlayer.playMsg("With my camp set up for this cold winters night...");
+	await dialoguePlayer.playMsg("All that's left to do know is rekindle this light.")
 	
 	var new_objective: Objective = Objective.new("Light the Campfire", "The campfire dwindles over time. Kindle it to restore its brilliance!", 1, 0)
 	tutorial_room_objectives.append(new_objective)
