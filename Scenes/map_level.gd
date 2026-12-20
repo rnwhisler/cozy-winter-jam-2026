@@ -11,6 +11,8 @@ var kitchen_room: Room
 var bed_room: Room
 
 func _ready() -> void:
+	await beginningSequence()
+	print("finished beginning sequence")
 	create_room_objectives(tutorial_room)
 	
 	tutorial_room = Room.new(tutorial_room_objectives)
@@ -19,7 +21,6 @@ func _ready() -> void:
 	living_room = Room.new(living_room_objectives)
 	living_room.update_size($LivingRoomBounds/CollisionShape2D.shape.size)
 	living_room.position = $LivingRoomBounds.position
-	beginningSequence()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
