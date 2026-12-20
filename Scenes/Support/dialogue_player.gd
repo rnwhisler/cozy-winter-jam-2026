@@ -1,7 +1,8 @@
 class_name DialoguePlayer
 extends Control
 
-@export var charsPerSec = 7;
+@export var charsPerSec: float = 16.0;
+@export var wait_after_completion: float = 1.5
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -29,6 +30,6 @@ func playMsg(text: String) -> bool:
 		%RichTextLabel.text += c;
 		await get_tree().create_timer(1.0 / charsPerSec).timeout;
 	
-	await get_tree().create_timer(1.0).timeout;
-
+	await get_tree().create_timer(wait_after_completion).timeout;
+		
 	return true

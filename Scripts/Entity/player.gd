@@ -24,12 +24,14 @@ func init_ui() -> void:
 func _ready() -> void:
 	super()
 	init_ui()
+	remove_objectives_ui()
 
 	
 func respawn() -> void:
 	var respawnManager = $RespawnManager;
 	var respawnPosition = respawnManager.currentRespawn;
 	position = respawnPosition;
+	$Hurtbox.monitorable = true
 	init_player_stats();
 	init_ui()
 	
@@ -161,3 +163,15 @@ func update_ui_max_health() -> void:
 func update_ui() -> void:
 	print("updating ui")
 	hud.update_health(health)
+
+
+func add_objective_ui(objective: Objective) -> void:
+	hud.add_objective(objective)
+
+
+func complete_objective_ui(objective: Objective) -> void:
+	hud.complete_objective(objective)
+
+
+func remove_objectives_ui() -> void:
+	hud.remove_all_objectives()

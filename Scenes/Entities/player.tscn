@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://csbkxt54j6hbx"]
 
 [ext_resource type="Script" uid="uid://dftgo77ftq3gb" path="res://Scripts/Entity/player.gd" id="1_nqm6o"]
-[ext_resource type="PackedScene" uid="uid://cps2u2pawbxiw" path="res://Scenes/Entities/Entity.tscn" id="1_qbyki"]
+[ext_resource type="PackedScene" uid="uid://cps2u2pawbxiw" path="res://Scenes/Entities/entity.tscn" id="1_qbyki"]
 [ext_resource type="Texture2D" uid="uid://bewsyyxp4oe0g" path="res://Assets/Entities/Player/Mouse Death-Sheet.png" id="3_pm2yg"]
 [ext_resource type="Texture2D" uid="uid://dvlyoh20cpp0o" path="res://Assets/Entities/Player/Mouse Idle Front-Sheet.png" id="3_svftf"]
 [ext_resource type="Texture2D" uid="uid://w7sftrkfx1qv" path="res://Assets/Entities/Player/Mouse Swing Front-Sheet.png" id="4_a1rq5"]
@@ -537,6 +537,7 @@ size = Vector2(80, 131)
 
 [node name="Player" unique_id=524698352 instance=ExtResource("1_qbyki")]
 script = ExtResource("1_nqm6o")
+MAXHEALTH = 10.0
 
 [node name="CollisionShape2D" parent="." index="0" unique_id=959470688]
 shape = SubResource("CapsuleShape2D_svftf")
@@ -591,3 +592,13 @@ unique_name_in_owner = true
 
 [node name="DialoguePlayer" parent="CanvasLayer2" index="0" unique_id=1873131384 instance=ExtResource("13_43gew")]
 charsPerSec = 10
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -500.0
+offset_top = -150.0
+offset_right = 500.0
+grow_horizontal = 2
+grow_vertical = 0

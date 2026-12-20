@@ -21,8 +21,9 @@ func _ready() -> void:
 	$CollisionShape2D.shape = rect
 
 
-func objective_complete(goal: int) -> void:
+func objective_complete(objective: Objective, goal: int) -> void:
 	print("Objective complete!")
+		
 	objectives_complete += 1
 	if objectives_complete == objective_count:
 		room_cleared.emit(self)

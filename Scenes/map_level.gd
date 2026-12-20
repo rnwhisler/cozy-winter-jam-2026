@@ -36,7 +36,7 @@ func on_room_cleared(room: Room) -> void:
 	if(room == tutorial_room):
 			await dialoguePlayer.playMsg("'Twas spotted in the distance...");
 			await dialoguePlayer.playMsg("A darkness shrouded house...");
-			await dialoguePlayer.playMsg("And it's hearth isn't stirring....");
+			await dialoguePlayer.playMsg("And it's hearth isn't stirring?");
 			await dialoguePlayer.playMsg("That's a job for this mouse!");
 			$Player/Camera2D/ColorRect/AnimationPlayer.play("fade");
 			await get_tree().create_timer(2).timeout
@@ -55,14 +55,21 @@ func on_room_cleared(room: Room) -> void:
 		await dialoguePlayer.playMsg("This room is lit but there is more work to be done.");
 		await dialoguePlayer.playMsg("On to the next room.")
 			
+	$Player.remove_objectives_ui()
 	print("tutorial room cleared")
 
 func beginningSequence() -> void:
 	$Player/FireLight.hide();
 	var dialoguePlayer = $Player/CanvasLayer2/DialoguePlayer
 	await dialoguePlayer.playMsg("With my camp set up for this cold winters night...");
-	await dialoguePlayer.playMsg("All that's left to do know is rekindle this light.")
+	await dialoguePlayer.playMsg("All that's left to do now is rekindle this light.")
 	
-	var new_objective: Objective = Objective.new("Light the Campfire", "The campfire dwindles over time. Kindle it to restore its brilliance!", 1, 0)
+	var new_objective: Objective = Objective.new("[light]Light[/light] the [i][shake rate=20.0 level=5][campfire]Campfire[/campfire][/shake][/i]", "The campfire dwindles over time. Kindle it to restore its brilliance!", 1, 0)
 	tutorial_room_objectives.append(new_objective)
+	new_objective.goal_reached.connect(objective_completed)
+	$Player.add_objective_ui(new_objective)
 	%CampFireTutorial.fire_stoked.connect(new_objective.increment_progress)
+
+
+func objective_completed(objective: Objective, goal: int) -> void:
+	$Player.complete_objective_ui(objective)

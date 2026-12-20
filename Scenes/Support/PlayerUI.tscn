@@ -1,50 +1,160 @@
 [gd_scene format=3 uid="uid://dtr15gqt66p1h"]
 
-[ext_resource type="Script" uid="uid://ths7ou7wma7d" path="res://Scenes/Support/rich_text_label.gd" id="1_o2hxf"]
+[ext_resource type="Script" uid="uid://ths7ou7wma7d" path="res://Scenes/Support/player_ui.gd" id="1_o2hxf"]
+[ext_resource type="Script" uid="uid://d5ik8rbcor2w" path="res://Scripts/Support/Text_Effects/campfire_effect.gd" id="2_b8wa7"]
+[ext_resource type="Script" uid="uid://cfo4y60a0a00h" path="res://Scripts/Support/Text_Effects/light_effect.gd" id="3_enkwf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_b8wa7"]
+
+[sub_resource type="RichTextEffect" id="RichTextEffect_o2hxf"]
+script = ExtResource("2_b8wa7")
+frequency = 0.4
+metadata/_custom_type_script = "uid://d5ik8rbcor2w"
+
+[sub_resource type="RichTextEffect" id="RichTextEffect_b8wa7"]
+script = ExtResource("3_enkwf")
+variance = 0.3
+frequency = 15.0
+alteration = 5.0
+metadata/_custom_type_script = "uid://cfo4y60a0a00h"
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_enkwf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c7tiu"]
+
+[sub_resource type="RichTextEffect" id="RichTextEffect_c7tiu"]
+script = ExtResource("2_b8wa7")
+width = 0.0
+frequency = 0.0
+metadata/_custom_type_script = "uid://d5ik8rbcor2w"
+
+[sub_resource type="RichTextEffect" id="RichTextEffect_enkwf"]
+script = ExtResource("3_enkwf")
+variance = 0.3
+frequency = 15.0
+alteration = 5.0
+metadata/_custom_type_script = "uid://cfo4y60a0a00h"
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=1298764235]
 script = ExtResource("1_o2hxf")
 
-[node name="Items" type="VBoxContainer" parent="." unique_id=1480496994]
-custom_minimum_size = Vector2(300, 300)
-offset_left = 50.0
-offset_top = 200.0
-offset_right = 350.0
-offset_bottom = 500.0
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1483504315]
+offset_right = 600.0
+offset_bottom = 1080.0
 
-[node name="Objectives" type="VBoxContainer" parent="Items" unique_id=1012112096]
+[node name="HBuffer" type="MarginContainer" parent="HBoxContainer" unique_id=34947901]
+custom_minimum_size = Vector2(30, 0)
 layout_mode = 2
 
-[node name="Objective1" type="VBoxContainer" parent="Items/Objectives" unique_id=2083696900]
+[node name="Items" type="VBoxContainer" parent="HBoxContainer" unique_id=1480496994]
+custom_minimum_size = Vector2(600, 300)
+layout_mode = 2
+
+[node name="TopBuffer" type="MarginContainer" parent="HBoxContainer/Items" unique_id=2062318442]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+
+[node name="Objectives" type="VBoxContainer" parent="HBoxContainer/Items" unique_id=1012112096]
+layout_mode = 2
+
+[node name="Objective1" type="PanelContainer" parent="HBoxContainer/Items/Objectives" unique_id=652874150]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_b8wa7")
+
+[node name="Obj1Back" type="ColorRect" parent="HBoxContainer/Items/Objectives/Objective1" unique_id=12428749]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Obj1Text" type="RichTextLabel" parent="HBoxContainer/Items/Objectives/Objective1" unique_id=1031846836]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.72156864)
+theme_override_constants/shadow_outline_size = 4
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/strikethrough_alpha = 100
+theme_override_font_sizes/normal_font_size = 33
+theme_override_font_sizes/bold_font_size = 33
+bbcode_enabled = true
+scroll_active = false
+vertical_alignment = 1
+custom_effects = [SubResource("RichTextEffect_o2hxf"), SubResource("RichTextEffect_b8wa7")]
+
+[node name="Obj1Strike" type="ColorRect" parent="HBoxContainer/Items/Objectives/Objective1" unique_id=1283868749]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 10)
+custom_maximum_size = Vector2(-1, 10)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0, 0, 0, 1)
+
+[node name="ObjectiveBuffer" type="MarginContainer" parent="HBoxContainer/Items/Objectives" unique_id=863171038]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="Objective2" type="PanelContainer" parent="HBoxContainer/Items/Objectives" unique_id=1194917916]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_enkwf")
+
+[node name="Obj2Back" type="ColorRect" parent="HBoxContainer/Items/Objectives/Objective2" unique_id=219702372]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Obj2Text" type="RichTextLabel" parent="HBoxContainer/Items/Objectives/Objective2" unique_id=96385506]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.72156864)
+theme_override_constants/shadow_outline_size = 4
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/strikethrough_alpha = 100
+theme_override_font_sizes/normal_font_size = 33
+theme_override_font_sizes/bold_font_size = 33
+theme_override_styles/focus = SubResource("StyleBoxEmpty_c7tiu")
+bbcode_enabled = true
+scroll_active = false
+vertical_alignment = 1
+custom_effects = [SubResource("RichTextEffect_c7tiu"), SubResource("RichTextEffect_enkwf")]
+
+[node name="Obj2Strike" type="ColorRect" parent="HBoxContainer/Items/Objectives/Objective2" unique_id=960001771]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 10)
+custom_maximum_size = Vector2(-1, 10)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0, 0, 0, 1)
+
+[node name="MidBuffer" type="MarginContainer" parent="HBoxContainer/Items" unique_id=1112681229]
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+
+[node name="Healthbar" type="PanelContainer" parent="HBoxContainer/Items" unique_id=919352083]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 100)
+custom_maximum_size = Vector2(500, 100)
 layout_mode = 2
 
-[node name="Objective2" type="VBoxContainer" parent="Items/Objectives" unique_id=1725765011]
-custom_minimum_size = Vector2(300, 100)
+[node name="Healthbar_Back" type="ColorRect" parent="HBoxContainer/Items/Healthbar" unique_id=1251439509]
 layout_mode = 2
+color = Color(0.06666667, 0.050980393, 0.039215688, 0.7921569)
 
-[node name="PanelContainer" type="PanelContainer" parent="Items" unique_id=919352083]
-custom_minimum_size = Vector2(300, 100)
-custom_maximum_size = Vector2(300, 100)
-layout_mode = 2
-
-[node name="Healthbar_Back" type="ColorRect" parent="Items/PanelContainer" unique_id=1251439509]
-layout_mode = 2
-color = Color(0.10980392, 0.09019608, 0, 0.7921569)
-
-[node name="Healthbar_Front" type="ColorRect" parent="Items/PanelContainer" unique_id=1844434250]
+[node name="Healthbar_Front" type="ColorRect" parent="HBoxContainer/Items/Healthbar" unique_id=1844434250]
 unique_name_in_owner = true
 layout_mode = 2
 color = Color(0, 1, 0, 1)
 
-[node name="HealthText" type="RichTextLabel" parent="Items/PanelContainer" unique_id=1969501841]
+[node name="HealthText" type="RichTextLabel" parent="HBoxContainer/Items/Healthbar" unique_id=1969501841]
 unique_name_in_owner = true
 z_index = 1
 layout_mode = 2
 theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.4117647)
-theme_override_font_sizes/normal_font_size = 40
+theme_override_font_sizes/normal_font_size = 50
 bbcode_enabled = true
 text = "Health"
 horizontal_alignment = 1

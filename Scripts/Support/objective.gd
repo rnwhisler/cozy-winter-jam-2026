@@ -1,7 +1,7 @@
 class_name Objective
 extends Node
 
-signal goal_reached(goal: int)
+signal goal_reached(objective: Objective, goal: int)
 
 var title: String
 var description: String
@@ -34,7 +34,7 @@ func set_progress(_progress: int) -> void:
 		progress = _progress
 	
 	if progress >= goal:
-		goal_reached.emit(goal)
+		goal_reached.emit(self, goal)
 
 func increment_progress(increment: int = 1) -> void:
 	set_progress(progress + increment)

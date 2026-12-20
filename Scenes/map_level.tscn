@@ -324,7 +324,7 @@ size = Vector2(4110, 3804)
 script = ExtResource("1_loyiu")
 
 [node name="Player" parent="." unique_id=524698352 instance=ExtResource("1_qgb34")]
-position = Vector2(-433, 7792)
+position = Vector2(-433, 7300)
 
 [node name="RespawnManager" parent="Player" unique_id=1907955319 instance=ExtResource("2_8ckos")]
 
