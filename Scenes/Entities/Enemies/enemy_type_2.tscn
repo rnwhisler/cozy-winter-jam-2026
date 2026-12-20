@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dvgi6pud1wlbb" path="res://Scenes/Entities/enemy.tscn" id="1_j4vuu"]
 [ext_resource type="Script" uid="uid://htab1hqwycgf" path="res://Scenes/Entities/Enemies/enemy_type_2.gd" id="2_2bsug"]
 [ext_resource type="Texture2D" uid="uid://d1b4x8copl52q" path="res://Assets/Entities/Enemies/gingerbread back shoot-Sheet.png" id="3_mbhph"]
+[ext_resource type="Texture2D" uid="uid://bymc5rjhd1gfw" path="res://Assets/Entities/Enemies/gingerbread death-Sheet.png" id="4_ecvkr"]
 [ext_resource type="Texture2D" uid="uid://dkrgy7eveg1jg" path="res://Assets/Entities/Enemies/gingerbread front shoot-Sheet.png" id="4_euef0"]
 [ext_resource type="PackedScene" uid="uid://ba0r4nfph3lac" path="res://Scenes/Entities/Enemies/enemy_projectile.tscn" id="4_jcrq6"]
 [ext_resource type="Texture2D" uid="uid://bsirqplmogn82" path="res://Assets/Entities/Enemies/gingerbread walk back-Sheet.png" id="5_eai60"]
@@ -54,6 +55,34 @@ region = Rect2(224, 0, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_ay3xj"]
 atlas = ExtResource("3_mbhph")
 region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g42xg"]
+atlas = ExtResource("4_ecvkr")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_23v5p"]
+atlas = ExtResource("4_ecvkr")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sjldi"]
+atlas = ExtResource("4_ecvkr")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y3tmr"]
+atlas = ExtResource("4_ecvkr")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_clby5"]
+atlas = ExtResource("4_ecvkr")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xf5n6"]
+atlas = ExtResource("4_ecvkr")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_32fnt"]
+atlas = ExtResource("4_ecvkr")
+region = Rect2(192, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_238cf"]
 atlas = ExtResource("4_euef0")
@@ -291,6 +320,32 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_g42xg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_23v5p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sjldi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y3tmr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_clby5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xf5n6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_32fnt")
+}],
+"loop": 1,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_238cf")
 }, {
 "duration": 1.0,
@@ -497,7 +552,7 @@ debug_color = Color(0.9490196, 0.21176471, 0.23921569, 0.09803922)
 [node name="AnimatedSprite2D" parent="." index="2" unique_id=277914226]
 scale = Vector2(5, 5)
 sprite_frames = SubResource("SpriteFrames_wtr3o")
-animation = &"walk_front"
+animation = &"death"
 
 [node name="CollisionShape2D" parent="DetectionArea" parent_id_path=PackedInt32Array(1594469883) index="0" unique_id=54859386]
 shape = SubResource("CircleShape2D_ge2ll")

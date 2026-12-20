@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://c6ywr577o1qj4"]
 
 [ext_resource type="PackedScene" uid="uid://dvgi6pud1wlbb" path="res://Scenes/Entities/enemy.tscn" id="1_mry3t"]
+[ext_resource type="Script" uid="uid://i7k62ip3rqnc" path="res://Scenes/Entities/boss.gd" id="2_e30ix"]
 [ext_resource type="Texture2D" uid="uid://iin05flavbgt" path="res://Assets/Entities/Enemies/krampus intro-Sheet.png" id="2_mci1o"]
 [ext_resource type="Texture2D" uid="uid://xovianl75qm1" path="res://Assets/Entities/Enemies/krampus ranged  attack-Sheet.png" id="3_gbfcn"]
 [ext_resource type="Texture2D" uid="uid://beyk7b4s0rpd3" path="res://Assets/Entities/Enemies/krampus stomp-Sheet.png" id="4_gbfcn"]
+[ext_resource type="PackedScene" uid="uid://b2cbekh5xwe61" path="res://Scenes/Support/hitbox.tscn" id="5_88chn"]
+[ext_resource type="PackedScene" uid="uid://ba0r4nfph3lac" path="res://Scenes/Entities/Enemies/enemy_projectile.tscn" id="6_e30ix"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8qf24"]
 atlas = ExtResource("2_mci1o")
@@ -149,7 +152,10 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_o6kgl"]
+
 [node name="Enemy" unique_id=524698352 instance=ExtResource("1_mry3t")]
+script = ExtResource("2_e30ix")
 
 [node name="Hurtbox" parent="." index="1" unique_id=1984458090]
 scale = Vector2(2, 2)
@@ -161,3 +167,12 @@ animation = &"intro"
 
 [node name="DetectionArea" parent="." index="3" unique_id=1594469883]
 scale = Vector2(10, 10)
+
+[node name="Hitbox" parent="." index="4" unique_id=1487764330 instance=ExtResource("5_88chn")]
+damage = 2.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" index="0" unique_id=951765162]
+scale = Vector2(24.72, 24.72)
+shape = SubResource("CircleShape2D_o6kgl")
+
+[node name="EnemyProjectile" parent="." index="5" unique_id=67382558 instance=ExtResource("6_e30ix")]
