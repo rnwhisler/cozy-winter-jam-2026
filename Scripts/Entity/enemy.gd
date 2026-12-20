@@ -63,6 +63,8 @@ func _physics_process(_delta: float) -> void:
 	super(_delta)
 
 func move_toward_player(_delta: float) -> void:
+	if(state == State.DEATH):
+		return;
 	var direction = (target.position - position).normalized()
 	
 	if(direction.x == 0 and direction.y == 0):
