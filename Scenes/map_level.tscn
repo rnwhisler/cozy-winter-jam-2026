@@ -584,4 +584,4 @@ visible = false
 position = Vector2(7087, 4621)
 rotation = 1.5707964
 rateOfDecay = 0.2
-graceTime = 0.0
+graceTime = 1000.0
