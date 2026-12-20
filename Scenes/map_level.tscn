@@ -363,7 +363,6 @@ position = Vector2(-761, -988)
 color = Color(1, 0.5619081, 0.34887367, 1)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=492561719]
-visible = false
 color = Color(0.099609375, 0.099609375, 0.099609375, 1)
 
 [node name="Enemy" parent="." unique_id=2009166688 instance=ExtResource("6_ymg2k")]
@@ -393,7 +392,7 @@ monitorable = false
 [node name="CampFireTutorial" parent="." unique_id=899130088 instance=ExtResource("11_r3xot")]
 unique_name_in_owner = true
 position = Vector2(-434, 7952)
-rateOfDecay = 1.0
+rateOfDecay = 0.05
 graceTime = 100.0
 
 [node name="EnemyType1" parent="." unique_id=1664646047 instance=ExtResource("13_0cbwj")]
@@ -442,3 +441,5 @@ graceTime = 100000.0
 
 [node name="FirePlace" parent="." unique_id=108216505 instance=ExtResource("17_ab4x2")]
 position = Vector2(2338, 1206)
+rateOfDecay = 1.0
+graceTime = 1000.0
