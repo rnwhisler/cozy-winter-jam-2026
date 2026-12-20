@@ -69,7 +69,7 @@ func attack() -> void:
 func updateAnimation() -> void:
 	if(is_attacking):
 		return;
-	if(facing_direction == Vector2(1, 0)):
-		$AnimatedSprite2D.flip_h = false;
-	if(facing_direction == Vector2(-1, 0)):
-		$AnimatedSprite2D.flip_h = true;
+	#if(facing_direction == Vector2(1, 0)):
+		#$AnimatedSprite2D.flip_h = false;
+	#if(facing_direction == Vector2(-1, 0)):
+		#$AnimatedSprite2D.flip_h = true;

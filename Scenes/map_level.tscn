@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://c6ywr577o1qj4" path="res://Scenes/Entities/boss.tscn" id="14_2nnwm"]
 [ext_resource type="PackedScene" uid="uid://doedgr724gyrm" path="res://Scenes/Entities/Enemies/enemy_type_2.tscn" id="15_yuhd1"]
 [ext_resource type="PackedScene" uid="uid://bkqncjofa38hk" path="res://Scenes/Mechanics/Objectives/stove_objective.tscn" id="16_7n13p"]
+[ext_resource type="PackedScene" uid="uid://b1q4yvgyxfa87" path="res://fire_place_livingRoom.tscn" id="17_ab4x2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_n3hw2"]
 texture = ExtResource("4_vct1k")
@@ -390,7 +391,7 @@ monitorable = false
 [node name="CampFireTutorial" parent="." unique_id=899130088 instance=ExtResource("11_r3xot")]
 unique_name_in_owner = true
 position = Vector2(-434, 7952)
-rateOfDecay = 0.06
+rateOfDecay = 1.0
 graceTime = 100.0
 
 [node name="EnemyType1" parent="." unique_id=1664646047 instance=ExtResource("13_0cbwj")]
@@ -436,3 +437,6 @@ MAXHEALTH = 3.0
 position = Vector2(6839, 68)
 rateOfDecay = 1.0
 graceTime = 100000.0
+
+[node name="FirePlace" parent="." unique_id=108216505 instance=ExtResource("17_ab4x2")]
+position = Vector2(2338, 1206)

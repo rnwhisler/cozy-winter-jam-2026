@@ -95,7 +95,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_vci0c")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"intro",
 "speed": 5.0
 }, {
@@ -118,7 +118,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_naqk0")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"ranged_attack",
 "speed": 5.0
 }, {
@@ -147,7 +147,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_t0wap")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"stomp_attack",
 "speed": 5.0
 }]
@@ -163,7 +163,7 @@ scale = Vector2(2, 2)
 [node name="AnimatedSprite2D" parent="." index="2" unique_id=277914226]
 scale = Vector2(5, 5)
 sprite_frames = SubResource("SpriteFrames_u6nay")
-animation = &"intro"
+animation = &"stomp_attack"
 
 [node name="DetectionArea" parent="." index="3" unique_id=1594469883]
 scale = Vector2(10, 10)
