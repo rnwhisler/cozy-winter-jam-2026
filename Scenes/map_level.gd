@@ -58,7 +58,7 @@ func on_room_cleared(room: Room) -> void:
 			$Player/Camera2D/ColorRect/AnimationPlayer.play_backwards("fade");
 			
 			await dialoguePlayer.playMsg("It seems many shadows have taken hold of this dwelling.");
-			var new_objective2: Objective = Objective.new("Exterminate the shadows", "", 4, 0)
+			var new_objective2: Objective = Objective.new("Exterminate the Shadows", "", 4, 0)
 			living_room_objectives.append(new_objective2)
 			new_objective2.goal_reached.connect(objective_completed)
 			$Player.add_objective_ui(new_objective2)
@@ -78,7 +78,7 @@ func on_room_cleared(room: Room) -> void:
 			
 			
 	if(room == living_room):
-		await dialoguePlayer.playMsg("This room is lit but there is more work to be done.");
+		await dialoguePlayer.playMsg("This room is lit but there is more work to be done...");
 		await dialoguePlayer.playMsg("Till the whole house is bright, onward I will run.")
 		$Player/RespawnManager.currentRespawn = $Player/RespawnManager/RespawnPoint2.position
 		$Player/Camera2D/ColorRect/AnimationPlayer.play("fade");
@@ -96,7 +96,7 @@ func on_room_cleared(room: Room) -> void:
 		$Stove.livingRoom_stoked.connect(new_objective.increment_progress)
 		
 		await dialoguePlayer.playMsg("Is that gingerbread moving!? There's no rest for good mice.");
-		var new_objective2: Objective = Objective.new("Munch down the Gingerbreads", "", 5, 0)
+		var new_objective2: Objective = Objective.new("Crumble the Gingerbreads", "", 5, 0)
 		living_room_objectives.append(new_objective2)
 		new_objective2.goal_reached.connect(objective_completed)
 		$Player.add_objective_ui(new_objective2)
@@ -121,7 +121,7 @@ func on_room_cleared(room: Room) -> void:
 		$Player/Camera2D/ColorRect/AnimationPlayer.play_backwards("fade");
 		
 		await dialoguePlayer.playMsg("What buisness have you tormenting the homes of man?");
-		var new_objective2: Objective = Objective.new("Slaughter Krampus", "", 1, 0)
+		var new_objective2: Objective = Objective.new("Banish Krampus", "", 1, 0)
 		living_room_objectives.append(new_objective2)
 		new_objective2.goal_reached.connect(objective_completed)
 		$Player.add_objective_ui(new_objective2)
