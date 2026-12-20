@@ -21,6 +21,7 @@ func _ready() -> void:
 	living_room = Room.new(living_room_objectives)
 	living_room.update_size($LivingRoomBounds/CollisionShape2D.shape.size)
 	living_room.position = $LivingRoomBounds.position
+	living_room.room_cleared.connect(on_room_cleared)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
