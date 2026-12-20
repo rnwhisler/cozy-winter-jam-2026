@@ -24,7 +24,7 @@ func init_enemy_stats() -> void:
 	
 	
 func _process(_delta: float) -> void:
-	$AnimatedSprite2D.play("default");
+	$AnimatedSprite2D.play("Fire");
 	if(timePassed <= 0):
 		decay(_delta);
 	timePassed = clampf(timePassed - _delta, 0, graceTime);
