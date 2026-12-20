@@ -6,16 +6,18 @@
 [ext_resource type="Texture2D" uid="uid://dkrgy7eveg1jg" path="res://Assets/Entities/Enemies/gingerbread front shoot-Sheet.png" id="4_euef0"]
 [ext_resource type="PackedScene" uid="uid://ba0r4nfph3lac" path="res://Scenes/Entities/Enemies/enemy_projectile.tscn" id="4_jcrq6"]
 [ext_resource type="Texture2D" uid="uid://bsirqplmogn82" path="res://Assets/Entities/Enemies/gingerbread walk back-Sheet.png" id="5_eai60"]
+[ext_resource type="Texture2D" uid="uid://b4au11set5ptp" path="res://Assets/Entities/Enemies/gingerbread side shoot-Sheet.png" id="5_euef0"]
 [ext_resource type="Texture2D" uid="uid://bwwx46a50amgi" path="res://Assets/Entities/Enemies/gingerbread front walk-Sheet.png" id="6_ecvkr"]
 [ext_resource type="Texture2D" uid="uid://bjix1yjdlcjjs" path="res://Assets/Entities/Enemies/gingerbread side walk-Sheet.png" id="7_w3nmv"]
+[ext_resource type="PackedScene" uid="uid://b2cbekh5xwe61" path="res://Scenes/Support/hitbox.tscn" id="10_eai60"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dwqmk"]
-radius = 80.0
-height = 250.0
+radius = 86.0
+height = 172.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2bsug"]
-radius = 110.0
-height = 275.0
+radius = 84.933975
+height = 220.88835
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ku5fj"]
 atlas = ExtResource("3_mbhph")
@@ -87,6 +89,42 @@ region = Rect2(224, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8fmbs"]
 atlas = ExtResource("4_euef0")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eai60"]
+atlas = ExtResource("5_euef0")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ecvkr"]
+atlas = ExtResource("5_euef0")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w3nmv"]
+atlas = ExtResource("5_euef0")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n14lp"]
+atlas = ExtResource("5_euef0")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ehvew"]
+atlas = ExtResource("5_euef0")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1q32"]
+atlas = ExtResource("5_euef0")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lvl4h"]
+atlas = ExtResource("5_euef0")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_galdc"]
+atlas = ExtResource("5_euef0")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xwcyi"]
+atlas = ExtResource("5_euef0")
 region = Rect2(256, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iica2"]
@@ -247,9 +285,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ay3xj")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"back_shoot",
-"speed": 5.0
+"speed": 15.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -279,9 +317,41 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_8fmbs")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"front_shoot",
-"speed": 5.0
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eai60")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ecvkr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w3nmv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n14lp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ehvew")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f1q32")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lvl4h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_galdc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xwcyi")
+}],
+"loop": 0,
+"name": &"side_shoot",
+"speed": 15.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -322,7 +392,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"walk_back",
-"speed": 5.0
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -363,7 +433,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"walk_front",
-"speed": 5.0
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -392,11 +462,15 @@ animations = [{
 }],
 "loop": 1,
 "name": &"walk_side",
-"speed": 5.0
+"speed": 8.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ge2ll"]
 radius = 1500.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2b8qb"]
+radius = 6.514658
+height = 17.372421
 
 [node name="Enemy_Type_2" unique_id=524698352 instance=ExtResource("1_j4vuu")]
 collision_mask = 0
@@ -410,7 +484,10 @@ rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_dwqmk")
 debug_color = Color(0, 0.6, 0.69803923, 0.08627451)
 
-[node name="CollisionShape2D" parent="Hurtbox" parent_id_path=PackedInt32Array(1984458090) index="0" unique_id=212022940]
+[node name="Hurtbox" parent="." index="1" unique_id=1984458090]
+scale = Vector2(0.98, 0.98)
+
+[node name="CollisionShape2D" parent="Hurtbox" index="0" unique_id=212022940]
 position = Vector2(0, 20)
 rotation = 3.1415927
 scale = Vector2(0.68, 0.68)
@@ -426,3 +503,9 @@ animation = &"walk_front"
 shape = SubResource("CircleShape2D_ge2ll")
 
 [node name="EnemyProjectile" parent="." index="4" unique_id=67382558 instance=ExtResource("4_jcrq6")]
+
+[node name="Hitbox" parent="." index="5" unique_id=1487764330 instance=ExtResource("10_eai60")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" index="0" unique_id=2078381522]
+scale = Vector2(9.21, 9.21)
+shape = SubResource("CapsuleShape2D_2b8qb")

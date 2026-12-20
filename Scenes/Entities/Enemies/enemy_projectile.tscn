@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ba0r4nfph3lac"]
 
-[ext_resource type="Texture2D" uid="uid://d211r4s7epyjg" path="res://Assets/Entities/Enemies/Long_Range_Enemy_Projectile.png" id="1_2516d"]
 [ext_resource type="Script" uid="uid://csumgtibfga6r" path="res://Scenes/Entities/Enemies/enemy_projectile.gd" id="1_cv6q5"]
+[ext_resource type="Texture2D" uid="uid://cq8d4lgdbyd1s" path="res://Assets/Entities/Enemies/gumdrop.png" id="2_bdxcv"]
 [ext_resource type="PackedScene" uid="uid://b2cbekh5xwe61" path="res://Scenes/Support/hitbox.tscn" id="3_bdxcv"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_khvqm"]
@@ -15,7 +15,7 @@ monitorable = false
 script = ExtResource("1_cv6q5")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=823419948]
-texture = ExtResource("1_2516d")
+texture = ExtResource("2_bdxcv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=343874086]
 unique_name_in_owner = true

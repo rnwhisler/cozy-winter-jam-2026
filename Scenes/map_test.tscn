@@ -265,7 +265,6 @@ color = Color(0.46484375, 0.46484375, 0.46484375, 1)
 
 [node name="Player" parent="." unique_id=524698352 instance=ExtResource("1_oamt2")]
 position = Vector2(-29, 73)
-MAXHEALTH = 10.0
 
 [node name="RespawnManager" parent="Player" unique_id=1907955319 instance=ExtResource("2_2b8qb")]
 
@@ -285,6 +284,7 @@ position = Vector2(1119, 776)
 
 [node name="Enemy_Type_2" parent="." unique_id=1272569896 instance=ExtResource("5_sd7ih")]
 position = Vector2(2224, 1310)
+motion_mode = 1
 
 [node name="FireLight" parent="." unique_id=478141299 instance=ExtResource("6_cwawp")]
 position = Vector2(709, 36)
