@@ -43,41 +43,45 @@ func create_room_objectives(room: Room) -> void:
 func on_room_cleared(room: Room) -> void:
 	var dialoguePlayer = $Player/CanvasLayer2/DialoguePlayer
 	if(room == tutorial_room):
-			await dialoguePlayer.playMsg("'Twas spotted in the distance...");
-			await dialoguePlayer.playMsg("A darkness shrouded house...");
-			await dialoguePlayer.playMsg("And it's hearth isn't stirring?");
-			await dialoguePlayer.playMsg("That's a job for this mouse!");
-			$Player/Camera2D/ColorRect/AnimationPlayer.play("fade");
-			await get_tree().create_timer(2).timeout
-			await dialoguePlayer.playerDone();
-			$Player/FireLight.show();
-			$Player/RespawnManager.currentRespawn = $Player/RespawnManager/RespawnPoint.position
-			print("Player Dying");
-			$Player.remove_objectives_ui()
-			$Player.respawn();
-			$Player/Camera2D/ColorRect/AnimationPlayer.play_backwards("fade");
+		print("Tutorial room objective size: ", tutorial_room.objectives.size())
+		await dialoguePlayer.playMsg("'Twas spotted in the distance...");
+		await dialoguePlayer.playMsg("A darkness shrouded house...");
+		await dialoguePlayer.playMsg("And it's hearth isn't stirring?");
+		await dialoguePlayer.playMsg("That's a job for this mouse!");
+		$Player/Camera2D/ColorRect/AnimationPlayer.play("fade");
+		await get_tree().create_timer(2).timeout
+		await dialoguePlayer.playerDone();
+		$Player/FireLight.show();
+		$Player/RespawnManager.currentRespawn = $Player/RespawnManager/RespawnPoint.position
+		print("Player Dying");
+		$Player.remove_objectives_ui()
+		$Player.respawn();
+		$Player/Camera2D/ColorRect/AnimationPlayer.play_backwards("fade");
+		
+		await dialoguePlayer.playMsg("It seems many shadows have taken hold of this dwelling.");
+		var new_objective2: Objective = Objective.new("Exterminate the shadows", "", 4, 0)
+		living_room_objectives.append(new_objective2)
+		living_room.init_objective(new_objective2)
+		new_objective2.goal_reached.connect(objective_completed)
+		$Player.add_objective_ui(new_objective2)
+		temp_objective = new_objective2
+		$EnemyType1.death.connect(handle_enemy_death)
+		$EnemyType2.death.connect(handle_enemy_death)
+		$EnemyType3.death.connect(handle_enemy_death)
+		$EnemyType4.death.connect(handle_enemy_death)
 			
-			await dialoguePlayer.playMsg("It seems many shadows have taken hold of this dwelling.");
-			var new_objective2: Objective = Objective.new("Exterminate the shadows", "", 4, 0)
-			living_room_objectives.append(new_objective2)
-			new_objective2.goal_reached.connect(objective_completed)
-			$Player.add_objective_ui(new_objective2)
-			temp_objective = new_objective2
-			$EnemyType1.death.connect(handle_enemy_death)
-			$EnemyType2.death.connect(handle_enemy_death)
-			$EnemyType3.death.connect(handle_enemy_death)
-			$EnemyType4.death.connect(handle_enemy_death)
-			
-			await dialoguePlayer.playMsg("But with my trusty match I'll take charge of their felling.");
-			await dialoguePlayer.playerDone();
-			var new_objective: Objective = Objective.new("[light]Light[/light] the [i][shake rate=20.0 level=5][campfire]Fireplace[/campfire][/shake][/i]", "Restore the fire in the fireplace.", 1, 0)
-			living_room_objectives.append(new_objective)
-			new_objective.goal_reached.connect(objective_completed)
-			$Player.add_objective_ui(new_objective)
-			$FirePlace.livingRoom_stoked.connect(new_objective.increment_progress)
+		await dialoguePlayer.playMsg("But with my trusty match I'll take charge of their felling.");
+		await dialoguePlayer.playerDone();
+		var new_objective: Objective = Objective.new("[light]Light[/light] the [i][shake rate=20.0 level=5][campfire]Fireplace[/campfire][/shake][/i]", "Restore the fire in the fireplace.", 1, 0)
+		living_room_objectives.append(new_objective)
+		living_room.init_objective(new_objective)
+		new_objective.goal_reached.connect(objective_completed)
+		$Player.add_objective_ui(new_objective)
+		$FirePlace.livingRoom_stoked.connect(new_objective.increment_progress)
 			
 			
 	if(room == living_room):
+		print("living room cleared")
 		await dialoguePlayer.playMsg("This room is lit but there is more work to be done.");
 		await dialoguePlayer.playMsg("Till the whole house is bright, onward I will run.")
 		$Player/RespawnManager.currentRespawn = $Player/RespawnManager/RespawnPoint2.position
@@ -90,14 +94,16 @@ func on_room_cleared(room: Room) -> void:
 		
 		await dialoguePlayer.playMsg("After that last battle, a snack would be nice...");
 		var new_objective: Objective = Objective.new("[light]Light[/light] the [i][shake rate=20.0 level=5][campfire]Stove[/campfire][/shake][/i]", "Restore the fire in the fireplace.", 1, 0)
-		living_room_objectives.append(new_objective)
+		kitchen_room_objectives.append(new_objective)
+		kitchen_room.init_objective(new_objective)
 		new_objective.goal_reached.connect(objective_completed)
 		$Player.add_objective_ui(new_objective)
-		$Stove.livingRoom_stoked.connect(new_objective.increment_progress)
+		$Stove.stove_stoked.connect(new_objective.increment_progress)
 		
 		await dialoguePlayer.playMsg("Is that gingerbread moving!? There's no rest for good mice.");
 		var new_objective2: Objective = Objective.new("Munch down the Gingerbreads", "", 5, 0)
-		living_room_objectives.append(new_objective2)
+		kitchen_room_objectives.append(new_objective2)
+		kitchen_room.init_objective(new_objective2)
 		new_objective2.goal_reached.connect(objective_completed)
 		$Player.add_objective_ui(new_objective2)
 		temp_objective = new_objective2
@@ -122,7 +128,8 @@ func on_room_cleared(room: Room) -> void:
 		
 		await dialoguePlayer.playMsg("What buisness have you tormenting the homes of man?");
 		var new_objective2: Objective = Objective.new("Slaughter Krampus", "", 1, 0)
-		living_room_objectives.append(new_objective2)
+		bed_room_objectives.append(new_objective2)
+		bed_room.init_objective(new_objective2)
 		new_objective2.goal_reached.connect(objective_completed)
 		$Player.add_objective_ui(new_objective2)
 		temp_objective = new_objective2

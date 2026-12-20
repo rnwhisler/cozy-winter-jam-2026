@@ -7,6 +7,8 @@ custom_minimum_size = Vector2(1250, 150)
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_50xv3")
+charsPerSec = 20.0
+wait_after_completion = 1.0
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1122469239]
 unique_name_in_owner = true
