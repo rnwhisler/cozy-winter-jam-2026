@@ -10,6 +10,8 @@ var living_room: Room
 var kitchen_room: Room
 var bed_room: Room
 
+var temp_objective: Objective
+
 func _ready() -> void:
 	await beginningSequence()
 	print("finished beginning sequence")
@@ -44,12 +46,28 @@ func on_room_cleared(room: Room) -> void:
 			await dialoguePlayer.playerDone();
 			$Player/FireLight.show();
 			$Player/RespawnManager.currentRespawn = $Player/RespawnManager/RespawnPoint.position
+			print("Player Dying");
+			$Player.remove_objectives_ui()
 			$Player.respawn();
 			$Player/Camera2D/ColorRect/AnimationPlayer.play_backwards("fade");
 			
 			await dialoguePlayer.playMsg("It seems many shadows have taken hold of this dwelling.");
-			await dialoguePlayer.playMsg("But with my trusty match I'll take charge of thier felling.");
+			await dialoguePlayer.playMsg("But with my trusty match I'll take charge of their felling.");
 			await dialoguePlayer.playerDone();
+			var new_objective: Objective = Objective.new("[light]Light[/light] the [i][shake rate=20.0 level=5][campfire]Fireplace[/campfire][/shake][/i]", "Restore the fire in the fireplace.", 1, 0)
+			var new_objective2: Objective = Objective.new("Exterminate the shadows", "", 4, 0)
+			living_room_objectives.append(new_objective)
+			living_room_objectives.append(new_objective2)
+			new_objective.goal_reached.connect(objective_completed)
+			new_objective2.goal_reached.connect(objective_completed)
+			$Player.add_objective_ui(new_objective)
+			$Player.add_objective_ui(new_objective2)
+			$FirePlace.livingRoom_stoked.connect(new_objective.increment_progress)
+			temp_objective = new_objective2
+			$EnemyType1.death.connect(handle_enemy_death)
+			$EnemyType2.death.connect(handle_enemy_death)
+			$EnemyType3.death.connect(handle_enemy_death)
+			$EnemyType4.death.connect(handle_enemy_death)
 			
 	if(room == living_room):
 		await dialoguePlayer.playMsg("This room is lit but there is more work to be done.");
@@ -112,3 +130,6 @@ func beginningSequence() -> void:
 
 func objective_completed(objective: Objective, goal: int) -> void:
 	$Player.complete_objective_ui(objective)
+
+func handle_enemy_death(enemy: Entity) -> void:
+	temp_objective.increment_progress()
