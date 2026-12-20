@@ -36,4 +36,4 @@ func decay(_delta : float):
 func take_damage(amount: float) -> void:
 	timePassed = graceTime;
 	$FireLight.reset()
-	bedroom_stoked.emit()
+	#bedroom_stoked.emit()

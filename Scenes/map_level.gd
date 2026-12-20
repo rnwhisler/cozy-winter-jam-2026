@@ -43,7 +43,7 @@ func on_room_cleared(room: Room) -> void:
 			await get_tree().create_timer(2).timeout
 			await dialoguePlayer.playerDone();
 			$Player/FireLight.show();
-			print("Player Dying");
+			$Player/RespawnManager.currentRespawn = $Player/RespawnManager/RespawnPoint.position
 			$Player.respawn();
 			$Player/Camera2D/ColorRect/AnimationPlayer.play_backwards("fade");
 			
@@ -90,6 +90,10 @@ func on_room_cleared(room: Room) -> void:
 		await dialoguePlayer.playerDone();
 		$Player.respawn();
 		$Player/Camera2D/ColorRect/AnimationPlayer.play_backwards("fade");
+		await dialoguePlayer.playMsg("Credits: \n\nProgrammers:\n\tJaxon Miller\n\tRyan Whisler\nArtist:\n\tJonathan Wieman\nWriting:\n\tAlexander Wells\n Thanks for playing!\nWe will now divide by 0 to crash the game.");
+		var x : int = 0;
+		var y : int = 1 / x;
+
 	$Player.remove_objectives_ui()
 	print("tutorial room cleared")
 

@@ -5,6 +5,8 @@ var is_attacking: bool = false;
 var intro_played: bool = false;
 var stomp_range: float = 150.0;
 
+signal bedroom_stoked()
+
 @onready var projectile: EnemyProjectile = $EnemyProjectile
 
 func init_enemy_stats() -> void:
@@ -24,6 +26,11 @@ func _process(_delta: float) -> void:
 	if(target != null and not intro_played):
 		play_intro()
 	updateAnimation()
+	
+func handle_death() -> void:
+	super.handle_death();
+	bedroom_stoked.emit();
+
 
 
 func play_intro() -> void:

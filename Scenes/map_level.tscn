@@ -343,9 +343,11 @@ order = 1
 
 [node name="RespawnPoint3" parent="Player/RespawnManager" unique_id=112365667 instance=ExtResource("3_vct1k")]
 position = Vector2(3272, 4546)
+order = 2
 
 [node name="RespawnPoint4" parent="Player/RespawnManager" unique_id=339363131 instance=ExtResource("3_vct1k")]
 position = Vector2(-429, 7303)
+order = 3
 
 [node name="Floor" type="TileMapLayer" parent="." unique_id=1889033159]
 z_index = -1
