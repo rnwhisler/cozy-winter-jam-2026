@@ -155,6 +155,7 @@ func on_room_cleared(room: Room) -> void:
 		await dialoguePlayer.playerDone();
 		$Player.respawn();
 		$Player/Camera2D/ColorRect/AnimationPlayer.play_backwards("fade");
+		$Player/CanvasLayer2/DialoguePlayer/RichTextLabel.fit_content = true;
 		await dialoguePlayer.playMsg("Credits: \n\nProgrammers:\n\tJaxon Miller\n\tRyan Whisler\nArtist:\n\tJonathan Wieman\nWriting:\n\tAlexander Wells\n Thanks for playing!\nWe will now divide by 0 to crash the game.");
 		var x : int = 0;
 		await get_tree().create_timer(3).timeout;
