@@ -54,7 +54,43 @@ func on_room_cleared(room: Room) -> void:
 	if(room == living_room):
 		await dialoguePlayer.playMsg("This room is lit but there is more work to be done.");
 		await dialoguePlayer.playMsg("On to the next room.")
-			
+		$Player/RespawnManager.currentRespawn = $Player/RespawnManager/RespawnPoint2.position
+		$Player/Camera2D/ColorRect/AnimationPlayer.play("fade");
+		await get_tree().create_timer(2).timeout
+		await dialoguePlayer.playerDone();
+		$Player.respawn();
+		$Player/Camera2D/ColorRect/AnimationPlayer.play_backwards("fade");
+		
+		await dialoguePlayer.playMsg("This looks like a kitchen it smells good");
+		await dialoguePlayer.playMsg("Oh no what is wrong with this gingerbread.");
+		await dialoguePlayer.playMsg("Say something about the puzzle whis made");
+		
+		await dialoguePlayer.playerDone();
+		
+	if(room == kitchen_room):
+		await dialoguePlayer.playMsg("I cleared the the kithen it looks like this next room is a bedroom.");
+		await dialoguePlayer.playMsg("I hear growling I hope whoever is in there is safe.");
+		$Player/RespawnManager.currentRespawn = $Player/RespawnManager/RespawnPoint3.position
+		$Player/Camera2D/ColorRect/AnimationPlayer.play("fade");
+		await get_tree().create_timer(2).timeout
+		await dialoguePlayer.playerDone();
+		$Player.respawn();
+		$Player/Camera2D/ColorRect/AnimationPlayer.play_backwards("fade");
+		
+		await dialoguePlayer.playMsg("What is that horrible beast?.");
+		await dialoguePlayer.playMsg("Heroic text here or something");
+	
+	if(room == bed_room):
+		await dialoguePlayer.playMsg("Victory!");
+		await dialoguePlayer.playMsg("How is this person still asleep?");
+		await dialoguePlayer.playMsg("Well now that they are warm I should leave and let them rest");
+		await dialoguePlayer.playMsg("No reason for them to know I was here");
+		$Player/RespawnManager.currentRespawn = $Player/RespawnManager/RespawnPoint4.position
+		$Player/Camera2D/ColorRect/AnimationPlayer.play("fade");
+		await get_tree().create_timer(2).timeout
+		await dialoguePlayer.playerDone();
+		$Player.respawn();
+		$Player/Camera2D/ColorRect/AnimationPlayer.play_backwards("fade");
 	$Player.remove_objectives_ui()
 	print("tutorial room cleared")
 
