@@ -5,18 +5,23 @@
 [ext_resource type="Texture2D" uid="uid://susiub41odxo" path="res://Assets/Buildings/Walls/placeholder/stove.png" id="3_48wkh"]
 [ext_resource type="PackedScene" uid="uid://bo6qtnl7ckau8" path="res://Scenes/FireLight.tscn" id="4_s5gq4"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_605qk"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_48wkh"]
 atlas = ExtResource("3_48wkh")
 region = Rect2(0, 0, 32, 32)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_d4n3x"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_8o4ie"]
 animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_605qk")
-}],
+"frames": [],
 "loop": 1,
 "name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_48wkh")
+}],
+"loop": 1,
+"name": &"new_animation",
 "speed": 5.0
 }]
 
@@ -27,7 +32,8 @@ graceTime = 0.0
 
 [node name="AnimatedSprite2D" parent="." index="2" unique_id=277914226]
 scale = Vector2(4, 4)
-sprite_frames = SubResource("SpriteFrames_d4n3x")
+sprite_frames = SubResource("SpriteFrames_8o4ie")
+animation = &"new_animation"
 
 [node name="FireLight" parent="." index="4" unique_id=478141299 instance=ExtResource("4_s5gq4")]
 color = Color(1, 0.6229602, 0.37729913, 1)

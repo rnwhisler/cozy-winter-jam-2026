@@ -51,6 +51,13 @@ func on_room_cleared(room: Room) -> void:
 			await dialoguePlayer.playMsg("They should be no problem for my match.")
 			await dialoguePlayer.playerDone();
 			
+			var new_objective: Objective = Objective.new("[light]Light[/light] the [i][shake rate=20.0 level=5][campfire]Fireplace[/campfire][/shake][/i]", "Restore the fire in the fireplace.", 1, 0)
+			living_room_objectives.append(new_objective)
+			new_objective.goal_reached.connect(objective_completed)
+			$Player.add_objective_ui(new_objective)
+			$FirePlace.livingRoom_stoked.connect(new_objective.increment_progress)
+
+			
 	if(room == living_room):
 		await dialoguePlayer.playMsg("This room is lit but there is more work to be done.");
 		await dialoguePlayer.playMsg("On to the next room.")
@@ -66,6 +73,13 @@ func on_room_cleared(room: Room) -> void:
 		await dialoguePlayer.playMsg("Say something about the puzzle whis made");
 		
 		await dialoguePlayer.playerDone();
+		
+		var new_objective: Objective = Objective.new("[light]Light[/light] the [i][shake rate=20.0 level=5][campfire]Stove[/campfire][/shake][/i]", "Restore the fire in the stove.", 1, 0)
+		tutorial_room_objectives.append(new_objective)
+		new_objective.goal_reached.connect(objective_completed)
+		$Player.add_objective_ui(new_objective)
+		$Stove.stove_stoked.connect(new_objective.increment_progress)
+
 		
 	if(room == kitchen_room):
 		await dialoguePlayer.playMsg("I cleared the the kithen it looks like this next room is a bedroom.");
