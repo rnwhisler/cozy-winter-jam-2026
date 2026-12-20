@@ -5,7 +5,7 @@ extends Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	playMsg("Hello World"); # Replace with function body.
+	playMsg("Skibidi toilet auramaxxing rizz"); # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -22,7 +22,7 @@ func playerDone() -> bool:
 	return true
 	
 func playMsg(text: String) -> bool:
-	print("message location: ", position, "size: ", size)
+	print("printing message")
 	_clearMsg();
 	show();
 	

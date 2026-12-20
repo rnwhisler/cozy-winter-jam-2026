@@ -585,12 +585,8 @@ MAXSIZE = 2.2
 UPPERTIME = 0.4
 
 [node name="CanvasLayer" parent="." index="6" unique_id=1298764235 instance=ExtResource("14_at1v1")]
+unique_name_in_owner = true
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="." index="7" unique_id=412446737]
 
-[node name="Dialogue_Player" parent="CanvasLayer2" index="0" unique_id=498636370 instance=ExtResource("13_43gew")]
-top_level = true
-light_mask = 0
-visibility_layer = 0
-offset_right = 500.0
-offset_bottom = 500.0
+[node name="DialoguePlayer" parent="CanvasLayer2" index="0" unique_id=1873131384 instance=ExtResource("13_43gew")]
