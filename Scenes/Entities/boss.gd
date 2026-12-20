@@ -28,6 +28,7 @@ func _process(_delta: float) -> void:
 	updateAnimation()
 	
 func handle_death() -> void:
+	super.handle_death();
 	bedroom_stoked.emit();
 
 

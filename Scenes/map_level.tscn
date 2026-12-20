@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://chqjib7h40nwx" path="res://Assets/Buildings/Walls/placeholder/cabinet.png" id="19_otb2c"]
 [ext_resource type="Texture2D" uid="uid://drxyq7avbcvss" path="res://Assets/Buildings/Walls/placeholder/couch.png" id="20_2lkng"]
 [ext_resource type="Texture2D" uid="uid://vmk47f0dfdvr" path="res://Assets/Buildings/Walls/placeholder/bookshelf.png" id="21_en6on"]
+[ext_resource type="PackedScene" uid="uid://blp7rth3ir1sc" path="res://fire_place_bedroom.tscn" id="22_wqc1f"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_n3hw2"]
 texture = ExtResource("4_vct1k")
@@ -413,6 +414,7 @@ MAXHEALTH = 5.0
 
 [node name="Boss" parent="." unique_id=2107721170 instance=ExtResource("14_2nnwm")]
 position = Vector2(6987, 4583)
+MAXHEALTH = 7.0
 
 [node name="Enemy_Type_2" parent="." unique_id=1824698427 instance=ExtResource("15_yuhd1")]
 position = Vector2(6440, 2046)
@@ -555,3 +557,10 @@ shape = SubResource("RectangleShape2D_oa6qt")
 position = Vector2(-77.99999, -152.20001)
 scale = Vector2(0.8109373, 0.72968674)
 texture = ExtResource("21_en6on")
+
+[node name="FirePlace2" parent="." unique_id=1762908938 instance=ExtResource("22_wqc1f")]
+visible = false
+position = Vector2(7087, 4621)
+rotation = 1.5707964
+rateOfDecay = 0.2
+graceTime = 0.0

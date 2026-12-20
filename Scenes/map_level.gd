@@ -144,6 +144,7 @@ func on_room_cleared(room: Room) -> void:
 		
 	
 	if(room == bed_room):
+		$FirePlace2.show();
 		await dialoguePlayer.playMsg("With the shadows banished, and the hearth now ablaze...");
 		await dialoguePlayer.playMsg("I'll take my leave, with no more delays.");
 		await dialoguePlayer.playMsg("For this house and others, when they run low on light...");
@@ -156,6 +157,7 @@ func on_room_cleared(room: Room) -> void:
 		$Player/Camera2D/ColorRect/AnimationPlayer.play_backwards("fade");
 		await dialoguePlayer.playMsg("Credits: \n\nProgrammers:\n\tJaxon Miller\n\tRyan Whisler\nArtist:\n\tJonathan Wieman\nWriting:\n\tAlexander Wells\n Thanks for playing!\nWe will now divide by 0 to crash the game.");
 		var x : int = 0;
+		await get_tree().create_timer(3).timeout;
 		var y : int = 1 / x;
 
 func beginningSequence() -> void:

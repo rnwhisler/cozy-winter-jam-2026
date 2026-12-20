@@ -22,9 +22,10 @@ func despawn() -> void:
 	queue_free()
 	
 func handle_death() -> void:
-	super.handle_death()
-	$AnimatedSprite2D.play("death");
-	await $AnimatedSprite2D.animation_finished;
+	super.handle_death();
+	if($AnimatedSprite2D.sprite_frames.has_animation("death")):
+		$AnimatedSprite2D.play("death");
+		await $AnimatedSprite2D.animation_finished;
 	print("EnemyDying")
 	despawn()
 
