@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://d111i0lanp0tl" path="res://Scenes/Entities/CampFire.tscn" id="11_r3xot"]
 [ext_resource type="PackedScene" uid="uid://ct1ewuwacm2gn" path="res://Scenes/Entities/Enemies/enemy_type_1.tscn" id="13_0cbwj"]
 [ext_resource type="PackedScene" uid="uid://c6ywr577o1qj4" path="res://Scenes/Entities/boss.tscn" id="14_2nnwm"]
+[ext_resource type="PackedScene" uid="uid://doedgr724gyrm" path="res://Scenes/Entities/Enemies/enemy_type_2.tscn" id="15_yuhd1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_n3hw2"]
 texture = ExtResource("4_vct1k")
@@ -358,6 +359,7 @@ position = Vector2(-761, -988)
 color = Color(1, 0.5619081, 0.34887367, 1)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=492561719]
+visible = false
 color = Color(0.099609375, 0.099609375, 0.099609375, 1)
 
 [node name="Enemy" parent="." unique_id=2009166688 instance=ExtResource("6_ymg2k")]
@@ -408,3 +410,23 @@ MAXHEALTH = 5.0
 
 [node name="Boss" parent="." unique_id=2107721170 instance=ExtResource("14_2nnwm")]
 position = Vector2(6987, 4583)
+
+[node name="Enemy_Type_2" parent="." unique_id=1824698427 instance=ExtResource("15_yuhd1")]
+position = Vector2(5098, 946)
+MAXHEALTH = 3.0
+
+[node name="Enemy_Type_3" parent="." unique_id=9785401 instance=ExtResource("15_yuhd1")]
+position = Vector2(5980, 1700)
+MAXHEALTH = 3.0
+
+[node name="Enemy_Type_4" parent="." unique_id=2047548250 instance=ExtResource("15_yuhd1")]
+position = Vector2(6588, 1106)
+MAXHEALTH = 3.0
+
+[node name="Enemy_Type_5" parent="." unique_id=1881371727 instance=ExtResource("15_yuhd1")]
+position = Vector2(4843, 2032)
+MAXHEALTH = 3.0
+
+[node name="Enemy_Type_6" parent="." unique_id=2028086728 instance=ExtResource("15_yuhd1")]
+position = Vector2(6106, 644)
+MAXHEALTH = 3.0
