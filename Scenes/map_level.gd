@@ -131,7 +131,7 @@ func on_room_cleared(room: Room) -> void:
 		$Player.respawn();
 		$Player/Camera2D/ColorRect/AnimationPlayer.play_backwards("fade");
 		
-		var new_objective2: Objective = Objective.new("Slaughter Krampus", "", 1, 0)
+		var new_objective2: Objective = Objective.new("[font_size=40][b][i][shake rate=25 level=10][color=red]Slaughter Krampus[/color][/shake][/i][/b][/font_size]", "", 1, 0)
 		bed_room_objectives.append(new_objective2)
 		bed_room.init_objective(new_objective2)
 		new_objective2.goal_reached.connect(objective_completed)

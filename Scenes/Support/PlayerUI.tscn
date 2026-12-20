@@ -24,8 +24,7 @@ metadata/_custom_type_script = "uid://cfo4y60a0a00h"
 
 [sub_resource type="RichTextEffect" id="RichTextEffect_c7tiu"]
 script = ExtResource("2_b8wa7")
-width = 0.0
-frequency = 0.0
+frequency = 0.4
 metadata/_custom_type_script = "uid://d5ik8rbcor2w"
 
 [sub_resource type="RichTextEffect" id="RichTextEffect_enkwf"]
