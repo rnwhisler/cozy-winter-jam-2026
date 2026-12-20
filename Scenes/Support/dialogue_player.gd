@@ -12,14 +12,16 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-func _clearMsg() -> void:
+func _clearMsg() -> bool:
 	%RichTextLabel.text = "";
+	return true
 	
-func playerDone() -> void:
+func playerDone() -> bool:
 	_clearMsg();
 	hide();
+	return true
 	
-func playMsg(text: String) -> void:
+func playMsg(text: String) -> bool:
 	print("message location: ", position, "size: ", size)
 	_clearMsg();
 	show();
@@ -27,3 +29,4 @@ func playMsg(text: String) -> void:
 	for c in text:
 		%RichTextLabel.text += c;
 		await get_tree().create_timer(1.0 / charsPerSec).timeout;
+	return true
