@@ -366,7 +366,6 @@ tile_map_data = PackedByteArray("AADo/5sAAAAAAAAAAADo/5wAAAABAAAAAADn/5wAAAABAAA
 tile_set = SubResource("TileSet_51xug")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=492561719]
-visible = false
 color = Color(0.099609375, 0.099609375, 0.099609375, 1)
 
 [node name="TutorialRoomBounds" type="Area2D" parent="." unique_id=654873111]
