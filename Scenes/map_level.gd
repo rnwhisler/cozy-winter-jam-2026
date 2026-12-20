@@ -34,4 +34,5 @@ func create_room_objectives(room: Room) -> void:
 
 
 func on_room_cleared() -> void:
+	$Player.respawn();
 	print("tutorial room cleared")

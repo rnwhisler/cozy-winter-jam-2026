@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dovk2oopnhyij"]
+
+[ext_resource type="Script" uid="uid://v3cefeeob4po" path="res://Scenes/Support/dialogue_player.gd" id="1_50xv3"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_43gew"]
+light_mode = 1
+
+[node name="Dialogue_Player" type="Control" unique_id=498636370]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_50xv3")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1122469239]
+material = SubResource("CanvasItemMaterial_43gew")
+layout_mode = 0
+offset_left = 381.0
+offset_top = 723.0
+offset_right = 1479.0
+offset_bottom = 1069.0
+theme_override_colors/default_color = Color(0.96398616, 0.9924798, 1, 1)
+theme_override_font_sizes/normal_font_size = 43

@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://bd8xoqej15h3s" path="res://Assets/Entities/Player/Mouse Swing Back-Sheet.png" id="7_at1v1"]
 [ext_resource type="Texture2D" uid="uid://cor4ly6k1dkrj" path="res://Assets/Entities/Player/Mouse Swing Side-Sheet.png" id="7_f5ba2"]
 [ext_resource type="Texture2D" uid="uid://bosmqq8bryuoa" path="res://Assets/Entities/Player/Mouse Walk Side-Sheet.png" id="8_85s6f"]
+[ext_resource type="PackedScene" uid="uid://dovk2oopnhyij" path="res://Scenes/Support/dialogue_player.tscn" id="13_43gew"]
 [ext_resource type="PackedScene" uid="uid://dtr15gqt66p1h" path="res://Scenes/Support/PlayerUI.tscn" id="14_at1v1"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_svftf"]
@@ -552,7 +553,16 @@ animation = &"idle_front"
 
 [node name="Camera2D" type="Camera2D" parent="." index="3" unique_id=1679003500]
 
-[node name="ColorRect" type="ColorRect" parent="Camera2D" index="0" unique_id=175181744]
+[node name="Dialogue_Player" parent="Camera2D" index="0" unique_id=498636370 instance=ExtResource("13_43gew")]
+top_level = true
+light_mask = 0
+visibility_layer = 0
+offset_left = -990.0
+offset_top = -543.0
+offset_right = -990.0
+offset_bottom = -543.0
+
+[node name="ColorRect" type="ColorRect" parent="Camera2D" index="1" unique_id=175181744]
 modulate = Color(1, 1, 1, 0)
 offset_left = -1152.0
 offset_top = -636.0
