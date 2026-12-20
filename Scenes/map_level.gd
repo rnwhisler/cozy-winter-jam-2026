@@ -11,6 +11,7 @@ var kitchen_room: Room
 var bed_room: Room
 
 func _ready() -> void:
+	beginningSequence()
 	create_room_objectives(tutorial_room)
 	
 	tutorial_room = Room.new(tutorial_room_objectives)
