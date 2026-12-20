@@ -322,7 +322,7 @@ sources/0 = SubResource("TileSetAtlasSource_81dek")
 sources/1 = SubResource("TileSetAtlasSource_myt7o")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1tfqo"]
-size = Vector2(4110, 3804)
+size = Vector2(4834, 3838)
 
 [node name="map" type="Node2D" unique_id=2027545881]
 script = ExtResource("1_loyiu")
@@ -375,7 +375,7 @@ monitoring = false
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LivingRoomBounds" unique_id=1078535204]
-position = Vector2(170, 634)
+position = Vector2(-192, 617)
 shape = SubResource("RectangleShape2D_1tfqo")
 disabled = true
 debug_color = Color(1, 1, 1, 0.25490198)
