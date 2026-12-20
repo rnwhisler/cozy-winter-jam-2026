@@ -36,7 +36,7 @@ func on_room_cleared(room: Room) -> void:
 	if(room == tutorial_room):
 			await dialoguePlayer.playMsg("'Twas spotted in the distance...");
 			await dialoguePlayer.playMsg("A darkness shrouded house...");
-			await dialoguePlayer.playMsg("And it's hearth isn't stirring....");
+			await dialoguePlayer.playMsg("And it's hearth isn't stirring?");
 			await dialoguePlayer.playMsg("That's a job for this mouse!");
 			$Player/Camera2D/ColorRect/AnimationPlayer.play("fade");
 			await get_tree().create_timer(2).timeout
