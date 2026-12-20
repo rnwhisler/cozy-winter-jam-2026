@@ -30,7 +30,7 @@ func create_room_objectives(room: Room) -> void:
 	pass;
 
 func on_room_cleared(room: Room) -> void:
-	var dialoguePlayer = $Player/CanvasLayer2/Dialogue_Player
+	var dialoguePlayer = $Player/CanvasLayer2/DialoguePlayer
 	if(room == tutorial_room):
 			await dialoguePlayer.playMsg("Oh there is a house over there.");
 			await dialoguePlayer.playMsg("I wonder why there is a house all the way out here");
@@ -45,7 +45,7 @@ func on_room_cleared(room: Room) -> void:
 	print("tutorial room cleared")
 
 func beginningSequence() -> void:
-	var dialoguePlayer = $Player/CanvasLayer2/Dialogue_Player
+	var dialoguePlayer = $Player/CanvasLayer2/DialoguePlayer
 	await dialoguePlayer.playMsg("Text about camping");
 	await dialoguePlayer.playMsg("Oh no the campfire is dimming :(.")
 	
