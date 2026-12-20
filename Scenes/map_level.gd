@@ -111,6 +111,7 @@ func on_room_cleared(room: Room) -> void:
 		$Enemy_Type_3.death.connect(handle_enemy_death)
 		$Enemy_Type_4.death.connect(handle_enemy_death)
 		$Enemy_Type_5.death.connect(handle_enemy_death)
+		$Enemy_Type_6.death.connect(handle_enemy_death)
 		
 		await dialoguePlayer.playerDone();
 		
