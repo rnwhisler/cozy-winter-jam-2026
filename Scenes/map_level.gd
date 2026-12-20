@@ -92,7 +92,6 @@ func on_room_cleared(room: Room) -> void:
 		$Player.respawn();
 		$Player/Camera2D/ColorRect/AnimationPlayer.play_backwards("fade");
 		
-		await dialoguePlayer.playMsg("After that last battle, a snack would be nice...");
 		var new_objective: Objective = Objective.new("[light]Light[/light] the [i][shake rate=20.0 level=5][campfire]Stove[/campfire][/shake][/i]", "Restore the fire in the fireplace.", 1, 0)
 		kitchen_room_objectives.append(new_objective)
 		kitchen_room.init_objective(new_objective)
@@ -100,7 +99,6 @@ func on_room_cleared(room: Room) -> void:
 		$Player.add_objective_ui(new_objective)
 		$Stove.stove_stoked.connect(new_objective.increment_progress)
 		
-		await dialoguePlayer.playMsg("Is that gingerbread moving!? There's no rest for good mice.");
 		var new_objective2: Objective = Objective.new("Munch down the Gingerbreads", "", 5, 0)
 		kitchen_room_objectives.append(new_objective2)
 		kitchen_room.init_objective(new_objective2)
@@ -112,6 +110,12 @@ func on_room_cleared(room: Room) -> void:
 		$Enemy_Type_4.death.connect(handle_enemy_death)
 		$Enemy_Type_5.death.connect(handle_enemy_death)
 		$Enemy_Type_6.death.connect(handle_enemy_death)
+		
+		await dialoguePlayer.playMsg("After that last battle, a snack would be nice...");
+		
+		
+		await dialoguePlayer.playMsg("Is that gingerbread moving!? There's no rest for good mice.");
+		
 		
 		await dialoguePlayer.playerDone();
 		
@@ -127,7 +131,6 @@ func on_room_cleared(room: Room) -> void:
 		$Player.respawn();
 		$Player/Camera2D/ColorRect/AnimationPlayer.play_backwards("fade");
 		
-		await dialoguePlayer.playMsg("What buisness have you tormenting the homes of man?");
 		var new_objective2: Objective = Objective.new("Slaughter Krampus", "", 1, 0)
 		bed_room_objectives.append(new_objective2)
 		bed_room.init_objective(new_objective2)
@@ -136,6 +139,9 @@ func on_room_cleared(room: Room) -> void:
 		temp_objective = new_objective2
 		$Boss.death.connect(handle_enemy_death)
 		await dialoguePlayer.playMsg("I'll rid you from this place, as fast as I can!");
+		
+		await dialoguePlayer.playMsg("What buisness have you tormenting the homes of man?");
+		
 	
 	if(room == bed_room):
 		await dialoguePlayer.playMsg("With the shadows banished, and the hearth now ablaze...");

@@ -18,6 +18,7 @@ func init_enemy_stats() -> void:
 	state = State.IDLE
 	
 func despawn() -> void:
+	await get_tree().create_timer(0.1).timeout
 	queue_free()
 	
 func handle_death() -> void:
