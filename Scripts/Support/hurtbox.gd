@@ -14,3 +14,4 @@ func _process(_delta: float) -> void:
 
 func takeDamage(damage: float) -> void:
 	damaged.emit(damage)
+	print("I've been damaged")

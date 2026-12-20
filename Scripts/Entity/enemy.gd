@@ -42,6 +42,7 @@ func _process(_delta: float) -> void:
 	if hurtboxes.size() > 0:
 		target = hurtboxes[0].get_parent()
 		move_toward_player(_delta)
+		state = State.ATTACK
 		
 	else:
 		state = State.IDLE
