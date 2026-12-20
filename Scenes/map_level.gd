@@ -79,7 +79,7 @@ func on_room_cleared(room: Room) -> void:
 			
 	if(room == living_room):
 		await dialoguePlayer.playMsg("This room is lit but there is more work to be done.");
-		await dialoguePlayer.playMsg("On to the next room.")
+		await dialoguePlayer.playMsg("Till the whole house is bright, onward I will run.")
 		$Player/RespawnManager.currentRespawn = $Player/RespawnManager/RespawnPoint2.position
 		$Player/Camera2D/ColorRect/AnimationPlayer.play("fade");
 		await get_tree().create_timer(2).timeout
