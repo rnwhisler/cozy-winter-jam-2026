@@ -192,12 +192,19 @@ size = Vector2(100, 20)
 [node name="EnemyType1" unique_id=524698352 instance=ExtResource("1_wi26j")]
 script = ExtResource("2_c3x2c")
 
+[node name="Hurtbox" parent="." index="1" unique_id=1984458090]
+scale = Vector2(1.11, 1.11)
+
 [node name="AnimatedSprite2D" parent="." index="2" unique_id=277914226]
 scale = Vector2(6, 6)
 sprite_frames = SubResource("SpriteFrames_ileub")
 animation = &"death"
 
+[node name="DetectionArea" parent="." index="3" unique_id=1594469883]
+scale = Vector2(1.08, 1.08)
+
 [node name="Hitbox" parent="." index="4" unique_id=1487764330 instance=ExtResource("3_wqmnl")]
+scale = Vector2(1.13, 1.13)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" index="0" unique_id=2002806719]
 position = Vector2(80, 0)
