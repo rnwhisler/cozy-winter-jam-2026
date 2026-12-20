@@ -24,6 +24,12 @@ func _ready() -> void:
 	living_room.update_size($LivingRoomBounds/CollisionShape2D.shape.size)
 	living_room.position = $LivingRoomBounds.position
 	living_room.room_cleared.connect(on_room_cleared)
+	
+	kitchen_room = Room.new(kitchen_room_objectives)
+	kitchen_room.room_cleared.connect(on_room_cleared)
+	
+	bed_room = Room.new(bed_room_objectives)
+	bed_room.room_cleared.connect(on_room_cleared)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -78,25 +84,49 @@ func on_room_cleared(room: Room) -> void:
 		$Player/Camera2D/ColorRect/AnimationPlayer.play("fade");
 		await get_tree().create_timer(2).timeout
 		await dialoguePlayer.playerDone();
+		$Player.remove_objectives_ui()
 		$Player.respawn();
 		$Player/Camera2D/ColorRect/AnimationPlayer.play_backwards("fade");
 		
 		await dialoguePlayer.playMsg("After that last battle, a snack would be nice...");
-		await dialoguePlayer.playMsg("Is that gingerbread moving!? Theres no rest for good mice.");
+		var new_objective: Objective = Objective.new("[light]Light[/light] the [i][shake rate=20.0 level=5][campfire]Stove[/campfire][/shake][/i]", "Restore the fire in the fireplace.", 1, 0)
+		living_room_objectives.append(new_objective)
+		new_objective.goal_reached.connect(objective_completed)
+		$Player.add_objective_ui(new_objective)
+		$Stove.livingRoom_stoked.connect(new_objective.increment_progress)
+		
+		await dialoguePlayer.playMsg("Is that gingerbread moving!? There's no rest for good mice.");
+		var new_objective2: Objective = Objective.new("Munch down the Gingerbreads", "", 5, 0)
+		living_room_objectives.append(new_objective2)
+		new_objective2.goal_reached.connect(objective_completed)
+		$Player.add_objective_ui(new_objective2)
+		temp_objective = new_objective2
+		$Enemy_Type_2.death.connect(handle_enemy_death)
+		$Enemy_Type_3.death.connect(handle_enemy_death)
+		$Enemy_Type_4.death.connect(handle_enemy_death)
+		$Enemy_Type_5.death.connect(handle_enemy_death)
 		
 		await dialoguePlayer.playerDone();
 		
 	if(room == kitchen_room):
 		await dialoguePlayer.playMsg("In the room up ahead I can hear something growl.");
 		await dialoguePlayer.playMsg("It sounds like the calls of a beast most foul.");
+		
 		$Player/RespawnManager.currentRespawn = $Player/RespawnManager/RespawnPoint3.position
 		$Player/Camera2D/ColorRect/AnimationPlayer.play("fade");
 		await get_tree().create_timer(2).timeout
 		await dialoguePlayer.playerDone();
+		$Player.remove_objectives_ui()
 		$Player.respawn();
 		$Player/Camera2D/ColorRect/AnimationPlayer.play_backwards("fade");
 		
 		await dialoguePlayer.playMsg("What buisness have you tormenting the homes of man?");
+		var new_objective2: Objective = Objective.new("Slaughter Krampus", "", 1, 0)
+		living_room_objectives.append(new_objective2)
+		new_objective2.goal_reached.connect(objective_completed)
+		$Player.add_objective_ui(new_objective2)
+		temp_objective = new_objective2
+		$Boss.death.connect(handle_enemy_death)
 		await dialoguePlayer.playMsg("I'll rid you from this place, as fast as I can!");
 	
 	if(room == bed_room):
