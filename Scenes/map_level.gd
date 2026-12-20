@@ -27,11 +27,7 @@ func _process(delta: float) -> void:
 
 
 func create_room_objectives(room: Room) -> void:
-	if room == tutorial_room:
-		var new_objective: Objective = Objective.new("Light the Campfire", "The campfire dwindles over time. Kindle it to restore its brilliance!", 1, 0)
-		tutorial_room_objectives.append(new_objective)
-		%CampFireTutorial.fire_stoked.connect(new_objective.increment_progress)
-
+	pass;
 
 func on_room_cleared(room: Room) -> void:
 	var dialoguePlayer = $Player/CanvasLayer2/Dialogue_Player

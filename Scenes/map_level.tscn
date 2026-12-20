@@ -360,7 +360,7 @@ monitoring = false
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LivingRoomBounds" unique_id=1078535204]
-position = Vector2(179, 606)
+position = Vector2(170, 634)
 shape = SubResource("RectangleShape2D_1tfqo")
 disabled = true
 debug_color = Color(1, 1, 1, 0.25490198)
@@ -383,14 +383,14 @@ graceTime = 100.0
 position = Vector2(243, 1458)
 MAXHEALTH = 5.0
 
-[node name="EnemyType1" parent="EnemyType1" unique_id=2078273422 instance=ExtResource("13_0cbwj")]
-position = Vector2(154, 361)
+[node name="EnemyType2" parent="." unique_id=2078273422 instance=ExtResource("13_0cbwj")]
+position = Vector2(397, 1819)
 MAXHEALTH = 5.0
 
-[node name="EnemyType1" parent="EnemyType1/EnemyType1" unique_id=1867546678 instance=ExtResource("13_0cbwj")]
-position = Vector2(590, -272)
+[node name="EnemyType3" parent="." unique_id=1867546678 instance=ExtResource("13_0cbwj")]
+position = Vector2(987, 1547)
 MAXHEALTH = 5.0
 
-[node name="EnemyType1" parent="EnemyType1/EnemyType1/EnemyType1" unique_id=1417867958 instance=ExtResource("13_0cbwj")]
-position = Vector2(458, 402)
+[node name="EnemyType4" parent="." unique_id=1417867958 instance=ExtResource("13_0cbwj")]
+position = Vector2(1445, 1949)
 MAXHEALTH = 5.0
