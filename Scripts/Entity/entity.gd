@@ -76,5 +76,6 @@ func take_damage(amount: float) -> void:
 
 func handle_death() -> void:
 	print("I DIED")
+	$Hurtbox.monitorable = false
 	setState(State.DEATH)
 	death.emit(self)

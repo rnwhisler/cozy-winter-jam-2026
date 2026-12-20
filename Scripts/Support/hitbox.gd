@@ -16,9 +16,9 @@ func attack(radians : float) -> bool:
 	var enemyHit : bool = enemiesHit.size() != 0;
 	for a in enemiesHit:
 		if a is Hurtbox:
-			await a.takeDamage(damage); 
+			a.takeDamage(damage); 
 	#hide();
-
+	
 	return enemyHit
 
 func _process(_delta: float) -> void:
