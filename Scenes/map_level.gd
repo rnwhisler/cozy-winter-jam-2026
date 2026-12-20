@@ -36,3 +36,12 @@ func create_room_objectives(room: Room) -> void:
 func on_room_cleared() -> void:
 	$Player.respawn();
 	print("tutorial room cleared")
+
+func beginningSequence() -> void:
+	var dialoguePlayer = $Player/Camera2D/Dialogue_Player
+	dialoguePlayer.playMsg("Text about camping");
+	dialoguePlayer.playMsg("Oh no the campfire is dimming :(.")
+	
+	var new_objective: Objective = Objective.new("Light the Campfire", "The campfire dwindles over time. Kindle it to restore its brilliance!", 1, 0)
+	tutorial_room_objectives.append(new_objective)
+	%CampFireTutorial.fire_stoked.connect(new_objective.increment_progress)
