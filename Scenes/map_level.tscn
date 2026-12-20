@@ -435,7 +435,7 @@ MAXHEALTH = 5.0
 
 [node name="Boss" parent="." unique_id=2107721170 instance=ExtResource("14_2nnwm")]
 position = Vector2(6987, 4583)
-MAXHEALTH = 7.0
+MAXHEALTH = 15.0
 
 [node name="Enemy_Type_2" parent="." unique_id=1824698427 instance=ExtResource("15_yuhd1")]
 position = Vector2(6440, 2046)
