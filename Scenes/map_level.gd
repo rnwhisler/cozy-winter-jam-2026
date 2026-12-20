@@ -99,7 +99,7 @@ func on_room_cleared(room: Room) -> void:
 		$Player.add_objective_ui(new_objective)
 		$Stove.stove_stoked.connect(new_objective.increment_progress)
 		
-		var new_objective2: Objective = Objective.new("Munch down the Gingerbreads", "", 5, 0)
+		var new_objective2: Objective = Objective.new("[font_size=28]Munch the Gingerbreads[/font_size]", "", 5, 0)
 		kitchen_room_objectives.append(new_objective2)
 		kitchen_room.init_objective(new_objective2)
 		new_objective2.goal_reached.connect(objective_completed)
