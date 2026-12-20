@@ -2,6 +2,7 @@ class_name Player
 extends Entity
 
 @onready var hud: PlayerUI = $CanvasLayer
+#@onready var dialogue_player: DialoguePlayer = $CanvasLayer2/Dialogue_Player
 
 func _init() -> void:
 	init_player_stats()
@@ -24,6 +25,7 @@ func init_ui() -> void:
 func _ready() -> void:
 	super()
 	init_ui()
+	#dialogue_player.playMsg("Skibidi toilet auramaxxing rizz")
 
 	
 func respawn() -> void:

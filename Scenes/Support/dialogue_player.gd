@@ -1,3 +1,4 @@
+class_name DialoguePlayer
 extends Control
 
 @export var charsPerSec = 7;
@@ -12,17 +13,17 @@ func _process(delta: float) -> void:
 	pass
 
 func _clearMsg() -> void:
-	$RichTextLabel.text = "";
+	%RichTextLabel.text = "";
 	
 func playerDone() -> void:
 	_clearMsg();
 	hide();
 	
 func playMsg(text: String) -> void:
-	print("This is working")
+	print("message location: ", position, "size: ", size)
 	_clearMsg();
 	show();
 	
 	for c in text:
-		$RichTextLabel.text += c;
+		%RichTextLabel.text += c;
 		await get_tree().create_timer(1.0 / charsPerSec).timeout;

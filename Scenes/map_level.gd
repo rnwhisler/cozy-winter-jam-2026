@@ -33,6 +33,7 @@ func create_room_objectives(room: Room) -> void:
 		%CampFireTutorial.fire_stoked.connect(new_objective.increment_progress)
 
 
-func on_room_cleared() -> void:
+func on_room_cleared(room: Room) -> void:
 	$Player.respawn();
-	print("tutorial room cleared")
+	if room == tutorial_room:
+		print("tutorial room cleared")

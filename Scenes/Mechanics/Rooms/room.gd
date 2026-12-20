@@ -1,7 +1,7 @@
 class_name Room
 extends Area2D
 
-signal room_cleared()
+signal room_cleared(room: Room)
 
 @export var room_bounds: Vector2 = Vector2(0,0)
 
@@ -25,7 +25,7 @@ func objective_complete(goal: int) -> void:
 	print("Objective complete!")
 	objectives_complete += 1
 	if objectives_complete == objective_count:
-		room_cleared.emit()
+		room_cleared.emit(self)
 
 
 func update_size(new_size: Vector2) -> void:
